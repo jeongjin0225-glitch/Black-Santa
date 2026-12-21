@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101311">
+  <title>BLACK SANTA · 잠금화면</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 잠금 화면은 기존 폰 화면 크기와 배경을 이어받습니다. */
+    body.lock-body { display:grid; place-items:center; overflow:hidden; touch-action:none; }
+    .lock-phone { position:relative; width:min(100vw,320px); height:min(100dvh,714px); min-height:0; overflow:hidden; padding:0; }
+    .lock-wallpaper { position:absolute; inset:0; background:radial-gradient(ellipse at 82% 19%,#482326 0,transparent 30%),radial-gradient(ellipse at 14% 66%,#18382c 0,transparent 35%),linear-gradient(155deg,#141817 5%,#090d0c 72%,#171211); }
+    .lock-status { position:absolute; z-index:2; top:0; left:0; right:0; padding:12px 17px; display:flex; justify-content:space-between; font-size:12px; color:#eee9e1; }
+    .lock-content { position:absolute; inset:0; z-index:1; padding:105px 24px 42px; display:flex; flex-direction:column; align-items:center; text-align:center; color:#f4efe5; }
+    .lock-date { color:#e2d4bd; font-size:14px; letter-spacing:1px; }
+    .lock-time { margin:8px 0 34px; font-size:64px; line-height:1; font-weight:300; letter-spacing:-3px; }
+    .lock-intro { width:100%; min-height:155px; padding:18px 15px; border:1px solid #ffffff20; border-radius:20px; background:#10161375; backdrop-filter:blur(9px); }
+    .lock-intro p { margin:0; min-height:110px; }
+    .swipe-prompt { margin-top:auto; color:#f0dfbd; font-size:12px; letter-spacing:.4px; animation:breathe 1.7s ease-in-out infinite; }
+    .swipe-arrow { display:block; margin-bottom:7px; font-size:22px; }
+    .lock-home-bar { position:absolute; z-index:3; bottom:9px; left:50%; width:104px; height:4px; border-radius:9px; transform:translateX(-50%); background:#f2eee7; }
+    .lock-phone.unlocking { animation:slide-away .45s ease-in forwards; }
+    @keyframes breathe { 50% { opacity:.55; transform:translateY(-4px); } }
+    @keyframes slide-away { to { transform:translateY(-100%); opacity:.5; } }
+    @media(min-width:600px){.lock-phone{height:min(714px,94vh);border:7px solid #282521;border-radius:36px}}
+  </style>
+</head>
+<body class="lock-body">
+  <main class="lock-phone" id="lock-screen" aria-label="잠금화면">
+    <div class="lock-wallpaper"></div>
+    <header class="lock-status"><span id="lock-clock">00:13</span><span>● ● ●　▰</span></header>
+    <section class="lock-content">
+      <div class="lock-date" id="lock-date"></div>
+      <div class="lock-time" id="lock-time">00:13</div>
+      <div class="lock-intro" aria-label="첫 QR 안내"><p><!-- 이곳에 첫 QR 스캔 후 보여줄 안내 문장을 입력하세요. --></p></div>
+      <div class="swipe-prompt"><span class="swipe-arrow">⌃</span>위로 밀어 배경화면으로 이동</div>
+    </section>
+    <div class="lock-home-bar" aria-hidden="true"></div>
+  </main>
+  <script src="lock.js"></script>
+</body>
+</html>

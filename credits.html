@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <title>BLACK SANTA · Credits</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .credits-screen{min-height:calc(100vh - 40px);position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 75%,#492426 0,transparent 35%),linear-gradient(160deg,#141817,#090d0c 70%,#171211)}
+    .credits-roll{padding:40px 20px;animation:roll 38s linear infinite}
+    .credits-roll h1{font-size:36px;letter-spacing:5px;color:#caa96d}
+    .credits-roll h2{margin-top:70px;font-size:19px;color:#d9b880}
+    .credits-roll p{margin:14px 0;color:#eee9e1;line-height:1.8}
+    .credits-end{margin-top:90px;color:#bcbab3!important;font-size:12px}
+    @keyframes roll{from{transform:translateY(60vh)}to{transform:translateY(-115%)}}
+    .credits-home{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2}
+    .credits-locked{display:none}
+  </style>
+</head>
+<body class="app-page">
+  <main class="app-shell credits-shell">
+    <header class="page-head"><a class="back" href="index.html">← 홈</a><h1>마지막 크레딧</h1></header>
+    <section id="credits-locked" class="card credits-locked"><h2>아직 도착할 수 없어요</h2><p class="hint">네 미션을 모두 통과하고 성취율 100%를 달성한 뒤 QR을 스캔하세요.</p></section>
+    <section id="credits-content" class="credits-screen" hidden>
+      <div class="credits-roll">
+        <h1>BLACK SANTA</h1>
+        <p>모든 단서를 찾아낸 여러분에게</p>
+        <h2>기획 · 시나리오</h2><p>BLACK SANTA 팀</p>
+        <h2>퍼즐 해결</h2><p>모든 참가자</p>
+        <h2>특별 출연</h2><p>사라진 선물과 검은 산타</p>
+        <p class="credits-end">수고하셨습니다.<br>메리 크리스마스 🎄</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const done=JSON.parse(localStorage.getItem('blackSantaMissions')||'[]');
+    if(done.length>=4){document.querySelector('#credits-content').hidden=false;document.querySelector('#credits-locked').style.display='none'}
+    else document.querySelector('#credits-locked').style.display='block';
+  </script>
+</body>
+</html>

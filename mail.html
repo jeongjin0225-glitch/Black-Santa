@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카카오톡 · BLACK SANTA</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #090b0a; font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  }
+  html, body { height: 100%; overflow: hidden; }
+  .phone { width: min(100vw, 320px); height: min(100vh, 714px); height: min(100dvh, 714px); }
+  .screen {
+    position: relative; width: 100%; height: 100%; overflow: hidden;
+    background: radial-gradient(ellipse at 82% 19%, #482326 0, transparent 30%), radial-gradient(ellipse at 14% 66%, #18382c 0, transparent 35%), linear-gradient(155deg, #141817 5%, #090d0c 72%, #171211);
+    color: #fff;
+  }
+  .home > * { max-width: 560px; margin-left: auto; margin-right: auto; }
+  .dock { max-width: 560px; margin: 0 auto; }
+  .status { position: absolute; top: 0; left: 0; right: 0; height: 50px; z-index: 40;
+    display: flex; justify-content: space-between; align-items: center; padding: 4px 24px 0;
+    font-size: 15px; font-weight: 600; }
+  .status.dark { color: #111; }
+
+  /* 홈 화면 */
+  .home { position: absolute; inset: 0; padding: 58px 20px 0; transition: transform .35s, opacity .35s; }
+  .home.hidden { transform: scale(1.15); opacity: 0; pointer-events: none; }
+
+  .widget {
+    background: rgba(255,255,255,.22); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-radius: 24px; padding: 18px 20px; display: flex; justify-content: space-between;
+    align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.12);
+  }
+  .w-date .day { font-size: 14px; opacity: .9; font-weight: 600; }
+  .w-date .num { font-size: 46px; font-weight: 700; line-height: 1.05; }
+  .w-date .ym { font-size: 14px; opacity: .9; }
+  .w-weather { text-align: right; }
+  .w-weather .icon { font-size: 40px; line-height: 1; }
+  .w-weather .temp { font-size: 30px; font-weight: 700; }
+  .w-weather .desc { font-size: 13px; opacity: .95; }
+  .w-weather .loc { font-size: 11px; opacity: .8; margin-top: 2px; }
+  .widget-label { text-align: center; font-size: 11px; margin: 6px auto 22px; opacity: .85; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 10px; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;
+    background: none; border: none; color: #fff; font: inherit; }
+  .app .ic { width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center;
+    justify-content: center; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,.18); transition: transform .12s; }
+  .app:active .ic { transform: scale(.88); }
+  .app span { font-size: 12px; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .app.disabled { cursor: default; }
+
+  .kakao-ic { background: #fee500; }
+  .bubble { position: relative; width: 36px; height: 28px; background: #3c1e1e; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: #fee500; font-size: 10px; font-weight: 800; }
+  .bubble::after { content: ""; position: absolute; bottom: -5px; left: 8px;
+    border: 5px solid transparent; border-top-color: #3c1e1e; border-left-color: #3c1e1e; }
+
+  .dock { position: absolute; left: 14px; right: 14px; bottom: 28px; padding: 14px 10px;
+    border-radius: 30px; background: rgba(255,255,255,.25); backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px); display: grid; grid-template-columns: repeat(4, 1fr); }
+  .dock .app span { display: none; }
+
+  .home-bar { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 130px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.9); z-index: 60; cursor: pointer; }
+  .home-bar.dark { background: #111; }
+
+  /* 카카오톡 앱 화면 */
+  .kakao { position: absolute; inset: 0; background: #111613; color: #eee9e1; padding-top: 50px;
+    transform: scale(.3); opacity: 0; pointer-events: none; transition: transform .35s, opacity .35s;
+    display: flex; flex-direction: column; }
+  .kakao.open { transform: scale(1); opacity: 1; pointer-events: auto; }
+  .k-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; }
+  .k-header h1 { font-size: 22px; }
+  .k-header button { background: none; border: none; font-size: 15px; color: #d9b880; cursor: pointer; }
+  .k-list { flex: 1; overflow-y: auto; }
+  .k-item { display: flex; align-items: center; gap: 12px; padding: 10px 20px; cursor: pointer; }
+  .k-item:hover { background: #ffffff12; }
+  .k-av { width: 48px; height: 48px; border-radius: 18px; display: flex; align-items: center;
+    justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .k-body { flex: 1; min-width: 0; }
+  .k-name { font-weight: 700; font-size: 15px; }
+  .k-msg { font-size: 13px; color: #bcbab3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k-meta { text-align: right; font-size: 11px; color: #a8a69f; }
+  .k-badge { display: inline-block; margin-top: 4px; background: #ff4b2b; color: #fff;
+    border-radius: 10px; padding: 1px 6px; font-size: 11px; }
+  .k-tabs { display: flex; justify-content: space-around; padding: 10px 0 28px; border-top: 1px solid #ffffff20; font-size: 22px; }
+  .k-tabs span { opacity: .45; } .k-tabs span.on { opacity: 1; color:#d9b880; }
+
+  /* 채팅방 */
+  .room { position: absolute; inset: 0; background: #17211d; padding-top: 50px; display: flex; flex-direction: column;
+    transform: translateX(100%); transition: transform .3s; }
+  .room.open { transform: translateX(0); }
+  .r-head { display: flex; align-items: center; gap: 10px; padding: 10px 16px; font-weight: 700; }
+  .r-head button { background: none; border: none; font-size: 22px; cursor: pointer; }
+  .r-head .replay { margin-left: auto; font-size: 13px; font-weight: 700; background: #fff; border-radius: 16px; padding: 8px 12px; min-height: 36px; }
+  .end { align-self: center; margin: 14px 0 6px; background: #3c1e1e; color: #fee500; border: none; border-radius: 18px;
+    padding: 10px 18px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .pin { margin: 0 12px 4px; background: #fff; border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700; color: #b3121b; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+  .mission { align-self: center; width: min(100%, 300px); margin: 12px 0 4px; text-align: center; color: #f4ece4;
+    background: radial-gradient(circle at 50% 30%, #8a0f16, #1c0507); border-radius: 16px; padding: 16px 18px; }
+  .mission b { display: block; font-size: 13px; color: #e8b04a; }
+  .mission p { font-size: 18px; font-weight: 800; line-height: 1.35; margin: 6px 0; }
+  .mission small { font-size: 12px; opacity: .85; }
+  .r-msgs { flex: 1; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .m { max-width: 72%; padding: 8px 12px; border-radius: 14px; font-size: 14px; line-height: 1.4; }
+  .m.you { background: #e8e1d5; color:#171a18; align-self: flex-start; }
+  .m.me { background: #d9b880; color:#17120b; align-self: flex-end; }
+  .r-input { display: flex; gap: 8px; padding: 10px 12px 30px; background: #111613; }
+  .r-input input { flex: 1; border: 1px solid #454a45; background:#202521; color:#eee9e1; border-radius: 18px; padding: 8px 14px; font-size: 14px; outline: none; }
+  .r-input button { background: #d9b880; border: none; border-radius: 18px; padding: 0 14px; font-weight: 700; cursor: pointer; }
+
+  .toast { position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,.7); padding: 8px 16px; border-radius: 16px; font-size: 13px;
+    opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 70; white-space: nowrap; }
+  .toast.show { opacity: 1; }
+
+  .m { white-space: pre-wrap; word-break: break-word; }
+  .mention { color: #2a6bd6; font-weight: 700; }
+  .grp { display: flex; gap: 8px; align-items: flex-start; margin-top: 4px; }
+  .grp .av { width: 36px; height: 36px; border-radius: 14px; display: flex; align-items: center;
+    justify-content: center; font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .grp .col { display: flex; flex-direction: column; gap: 4px; max-width: 78%; align-items: flex-start; }
+  .grp .nm { font-size: 12px; color: #33404d; }
+  .grp .m { max-width: 100%; }
+  .m.pic { padding: 0; overflow: hidden; width: 200px; cursor: zoom-in; background: #000; }
+  .m.pic svg { display: block; width: 100%; height: auto; }
+  .m.link { padding: 0; width: 230px; overflow: hidden; color: #111; text-decoration: none; cursor: pointer;
+    border: none; text-align: left; font: inherit; display: block; background: #fff; }
+  .lk-th { height: 104px; display: flex; align-items: center; justify-content: center; color: #fff;
+    font-weight: 800; font-size: 18px; text-align: center; padding: 8px; }
+  .lk-tx { padding: 8px 12px 10px; }
+  .lk-t { font-weight: 700; font-size: 14px; }
+  .lk-d { font-size: 12px; color: #888; margin-top: 2px; word-break: break-all; }
+  .typing { font-size: 12px; color: #3b4a5a; padding: 2px 4px 2px 44px; }
+  .day-div { align-self: center; font-size: 11px; background: rgba(0,0,0,.15); color: #fff; padding: 3px 10px; border-radius: 10px; }
+  .noti { position: absolute; top: 30px; left: 10px; right: 10px; max-width: 540px; margin: 0 auto; z-index: 80;
+    background: rgba(248,248,248,.95); color: #111; border-radius: 18px; padding: 10px 14px; display: flex; gap: 10px;
+    align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.25); transform: translateY(-170%); transition: transform .35s; cursor: pointer; }
+  .noti.show { transform: none; }
+  .noti .ni { width: 38px; height: 38px; border-radius: 10px; background: #fee500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .noti .ni .bubble { transform: scale(.7); }
+  .noti b { font-size: 13px; } .noti p { font-size: 13px; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .noti div:last-child { min-width: 0; flex: 1; }
+  .viewer { position: absolute; inset: 0; background: rgba(0,0,0,.94); z-index: 85; display: none;
+    align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+  .viewer.show { display: flex; } .viewer svg { width: 100%; max-width: 520px; height: auto; }
+  .web { position: absolute; inset: 0; z-index: 86; background: #0a0606; display: flex; flex-direction: column;
+    transform: translateY(100%); transition: transform .3s; }
+  .web.open { transform: none; }
+  .web-bar { background: #f2f2f2; color: #111; display: flex; align-items: center; gap: 10px; padding: 48px 14px 10px; }
+  .web-bar button { background: none; border: none; font-size: 24px; cursor: pointer; width: 44px; height: 44px; }
+  .web-url { flex: 1; background: #e2e2e2; border-radius: 10px; padding: 8px 12px; font-size: 13px; color: #555;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .poster { flex: 1; overflow-y: auto; }
+  .pst { max-width: 560px; margin: 0 auto; min-height: 100%; padding: 34px 26px 40px; text-align: center;
+    background: radial-gradient(circle at 50% 38%, #5a0a0f 0%, #1c0507 55%, #0a0606 100%); color: #f4ece4;
+    font-family: "Noto Sans KR", sans-serif; }
+  .pst-k { font-size: 13px; color: #e8b04a; font-weight: 700; }
+  .pst h2 { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-weight: 400; font-size: 52px; line-height: 1.05; margin: 10px 0 6px; color: #fff; }
+  .pst svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+  .pst-main { font-size: 21px; font-weight: 700; line-height: 1.5; margin: 6px 0 18px; }
+  .pst-main em { font-style: normal; color: #ff4a4a; }
+  .pst-info { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; text-align: left; font-size: 14px;
+    border-top: 1px solid #5a2a2a; border-bottom: 1px solid #5a2a2a; padding: 14px 4px; }
+  .pst-info dt { color: #e8b04a; font-weight: 700; }
+  .pst-s { font-size: 13px; color: #a88; margin-top: 16px; }
+
+  /* BLACK SANTA 공통 폰 화면 규격과 헤더 */
+  @media (min-width: 600px) {
+    .phone { border: 7px solid #282521; border-radius: 36px; }
+  }
+  .status { height:27px; padding:0 16px; font-size:13px; color:#eee9e1; }
+  .status.dark { color:#eee9e1; }
+  .k-header { justify-content: flex-start; gap: 14px; padding: 10px 18px; border-bottom: 1px solid #ffffff16; }
+  .k-header button { padding: 7px 0; color: #d9b880; font-size: 13px; white-space: nowrap; }
+  .k-header h1 { color: #eee9e1; font-size: 20px; }
+  .kakao { background: radial-gradient(ellipse at 85% 8%, #342022 0, transparent 42%), #111613; }
+  .k-tabs { color: #d9b880; }
+  .home-bar { cursor: pointer; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+</head>
+<body>
+<div class="phone">
+  <div class="screen">
+        <div class="status" id="status"><span id="clock">00:13</span><span aria-label="신호 및 배터리">● ● ●　▰</span></div>
+
+    <!-- 홈 화면 -->
+    <div class="home" id="home">
+      <div class="widget">
+        <div class="w-date">
+          <div class="day" id="wDay">-</div>
+          <div class="num" id="wNum">-</div>
+          <div class="ym" id="wYm">-</div>
+        </div>
+        <div class="w-weather">
+          <div class="icon" id="wIcon">⏳</div>
+          <div class="temp" id="wTemp">--°</div>
+          <div class="desc" id="wDesc">날씨 불러오는 중</div>
+          <div class="loc" id="wLoc"></div>
+        </div>
+      </div>
+      <div class="widget-label">날짜 · 날씨</div>
+
+      <div class="grid">
+        <button class="app" id="kakaoApp" aria-label="카카오톡 열기">
+          <div class="ic kakao-ic"><div class="bubble">TALK</div></div><span>카카오톡</span>
+        </button>
+        <button class="app disabled" data-name="사진"><div class="ic" style="background:#fff">🌼</div><span>사진</span></button>
+        <button class="app disabled" data-name="카메라"><div class="ic" style="background:#d9d9d9">📷</div><span>카메라</span></button>
+        <button class="app disabled" data-name="캘린더"><div class="ic" style="background:#fff">📅</div><span>캘린더</span></button>
+        <button class="app disabled" data-name="지도"><div class="ic" style="background:#cdeccd">🗺️</div><span>지도</span></button>
+        <button class="app disabled" data-name="음악"><div class="ic" style="background:#fc3c5d">🎵</div><span>음악</span></button>
+        <button class="app disabled" data-name="설정"><div class="ic" style="background:#8e8e93">⚙️</div><span>설정</span></button>
+        <button class="app disabled" data-name="메모"><div class="ic" style="background:#ffd54a">📝</div><span>메모</span></button>
+      </div>
+
+      <div class="dock">
+        <button class="app disabled" data-name="전화"><div class="ic" style="background:#34c759">📞</div><span>전화</span></button>
+        <button class="app disabled" data-name="메시지"><div class="ic" style="background:#34c759">💬</div><span>메시지</span></button>
+        <button class="app disabled" data-name="인터넷"><div class="ic" style="background:#1e90ff">🧭</div><span>인터넷</span></button>
+        <button class="app disabled" data-name="시계"><div class="ic" style="background:#111">⏰</div><span>시계</span></button>
+      </div>
+    </div>
+
+    <!-- 카카오톡 앱 -->
+    <div class="kakao" id="kakao">
+      <div class="k-header"><button id="kClose" aria-label="홈 화면으로 이동">← 홈</button><h1>카카오톡</h1></div>
+      <div class="k-list" id="kList"></div>
+      <div class="k-tabs"><span>👤</span><span class="on">💬</span><span>🧭</span><span>🛍️</span><span>⋯</span></div>
+
+      <div class="room" id="room">
+        <div class="r-head"><button id="rBack">‹</button><span id="rName"></span><button id="replay" class="replay" hidden>↻ 처음부터</button></div>
+        <div class="pin" id="pin" hidden>📍 공지 · 2층 탈의실에서 블랙산타의 인형을 찾아라</div>
+        <div class="r-msgs" id="rMsgs"></div>
+        <form class="r-input" id="rForm"><input id="rInput" placeholder="메시지 입력" autocomplete="off"><button>전송</button></form>
+      </div>
+    </div>
+
+
+    <div class="noti" id="noti"><div class="ni"><div class="bubble">TALK</div></div><div><b id="notiT"></b><p id="notiM"></p></div></div>
+    <div class="viewer" id="viewer"></div>
+    <div class="web" id="web">
+      <div class="web-bar"><button id="webClose" aria-label="닫기">✕</button><div class="web-url">datamuje.event/blacksanta</div></div>
+      <div class="poster">
+        <div class="pst">
+          <p class="pst-k">크리스마스 이브 특별 이벤트</p>
+          <h2>블랙산타를<br>찾아라</h2>
+          <svg viewBox="0 0 360 300" role="img" aria-label="붉은 달 앞에 선 검은 산타의 실루엣">
+            <defs><radialGradient id="moon" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#ff5b4a"/><stop offset=".7" stop-color="#b3121b"/><stop offset="1" stop-color="#5a0a0f"/></radialGradient></defs>
+            <circle cx="180" cy="135" r="110" fill="url(#moon)"/>
+            <g fill="#050304">
+              <path d="M150 70 Q175 20 222 44 Q238 54 236 66 L150 82 Z"/>
+              <circle cx="238" cy="64" r="9"/>
+              <circle cx="180" cy="100" r="30"/>
+              <path d="M152 112 Q180 150 208 112 L214 140 Q180 160 146 140 Z"/>
+              <path d="M130 140 Q180 120 230 140 L262 300 L98 300 Z"/>
+              <path d="M136 150 L92 238 L108 246 L152 172 Z"/>
+              <path d="M224 150 L276 220 L262 232 L212 176 Z"/>
+              <path d="M262 200 Q300 190 318 240 Q322 290 272 300 L236 300 Q232 236 262 200 Z"/>
+            </g>
+            <circle cx="170" cy="98" r="3" fill="#ff3b3b"/><circle cx="192" cy="98" r="3" fill="#ff3b3b"/>
+            <g fill="#f4ece4" opacity=".8"><circle cx="40" cy="40" r="2"/><circle cx="320" cy="60" r="2.5"/><circle cx="70" cy="150" r="1.8"/><circle cx="300" cy="170" r="2"/><circle cx="30" cy="250" r="2.4"/><circle cx="340" cy="260" r="1.6"/><circle cx="110" cy="30" r="1.5"/></g>
+          </svg>
+          <p class="pst-main">'<em>데이터 무제한</em>'에서<br>'<em>블랙산타</em>'를 찾은 분께,<br>상품을 드립니다!</p>
+          <dl class="pst-info"><dt>기간</dt><dd>12월 24일 크리스마스 이브, 단 하루</dd><dt>장소</dt><dd>데이터 무제한</dd><dt>상품</dt><dd>사라진 선물, 그리고 특별한 상품</dd></dl>
+          <p class="pst-s">선물이 사라진 자리에 인형이 있다면, 그가 다녀간 것입니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="home-bar" id="homeBar" title="홈으로"></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---------- 시계 & 날짜 위젯 ---------- */
+const DAYS = ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"];
+function tick() {
+  const d = new Date();
+  $("clock").textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  $("wDay").textContent = DAYS[d.getDay()];
+  $("wNum").textContent = d.getDate();
+  $("wYm").textContent = d.getFullYear() + "년 " + (d.getMonth() + 1) + "월";
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- 날씨 위젯 (Open-Meteo, 키 불필요) ---------- */
+const WMO = {
+  0:["☀️","맑음"],1:["🌤️","대체로 맑음"],2:["⛅","구름 조금"],3:["☁️","흐림"],
+  45:["🌫️","안개"],48:["🌫️","안개"],51:["🌦️","이슬비"],53:["🌦️","이슬비"],55:["🌦️","이슬비"],
+  61:["🌧️","비"],63:["🌧️","비"],65:["🌧️","강한 비"],66:["🌧️","어는 비"],67:["🌧️","어는 비"],
+  71:["🌨️","눈"],73:["🌨️","눈"],75:["❄️","많은 눈"],77:["🌨️","싸락눈"],
+  80:["🌦️","소나기"],81:["🌦️","소나기"],82:["⛈️","강한 소나기"],
+  85:["🌨️","눈 소나기"],86:["🌨️","눈 소나기"],95:["⛈️","뇌우"],96:["⛈️","뇌우"],99:["⛈️","뇌우"]
+};
+async function loadWeather(lat, lon, place) {
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+      `&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    const [icon, desc] = WMO[j.current.weather_code] || ["🌡️","알 수 없음"];
+    $("wIcon").textContent = icon;
+    $("wTemp").textContent = Math.round(j.current.temperature_2m) + "°";
+    $("wDesc").textContent = `${desc} · ${Math.round(j.daily.temperature_2m_min[0])}°/${Math.round(j.daily.temperature_2m_max[0])}°`;
+    $("wLoc").textContent = "📍 " + place;
+  } catch (e) {
+    $("wIcon").textContent = "⚠️";
+    $("wTemp").textContent = "--°";
+    $("wDesc").textContent = "날씨를 불러오지 못함";
+  }
+}
+function initWeather() {
+  const fallback = () => loadWeather(37.5665, 126.978, "서울");
+  if (!navigator.geolocation) return fallback();
+  navigator.geolocation.getCurrentPosition(
+    p => loadWeather(p.coords.latitude.toFixed(3), p.coords.longitude.toFixed(3), "현재 위치"),
+    fallback, { timeout: 5000 }
+  );
+}
+initWeather();
+setInterval(initWeather, 30 * 60 * 1000);
+
+/* ---------- 앱 열기/닫기 ---------- */
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1400);
+}
+function setDark(on) { $("status").classList.toggle("dark", on); $("homeBar").classList.toggle("dark", on); }
+function openKakao() { $("home").classList.add("hidden"); $("kakao").classList.add("open"); setDark(true); }
+function goHome() {
+  $("room").classList.remove("open");
+  $("kakao").classList.remove("open"); $("home").classList.remove("hidden"); setDark(false);
+}
+$("kakaoApp").onclick = openKakao;
+$("kClose").onclick = goHome;
+$("homeBar").onclick = goHome;
+document.querySelectorAll(".app.disabled").forEach(b =>
+  b.onclick = () => toast(`${b.dataset.name} 앱은 준비 중이에요`));
+
+/* ---------- 카카오톡 채팅 목록 / 채팅방 ---------- */
+const doll = (tf, eyes) => `<g transform="${tf}">
+  <path d="M50 70 L16 150 L84 150 Z" fill="#0e0e10"/>
+  <rect x="14" y="146" width="72" height="9" rx="3" fill="#b9b2a6"/>
+  <path d="M38 86 L20 120 M62 86 L80 120" stroke="#0e0e10" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="19" cy="122" r="6" fill="#d9c4a8"/><circle cx="81" cy="122" r="6" fill="#d9c4a8"/>
+  <circle cx="50" cy="55" r="25" fill="#e3cfb4"/>
+  <path d="M25 46 Q48 6 84 26 L76 46 Z" fill="#070707"/>
+  <circle cx="86" cy="27" r="6.5" fill="#b9b2a6"/>
+  <rect x="22" y="40" width="56" height="9" rx="4.5" fill="#b9b2a6"/>
+  ${eyes === "x"
+    ? `<path d="M36 55 l8 8 m0 -8 l-8 8 M56 55 l8 8 m0 -8 l-8 8" stroke="#111" stroke-width="2.6"/>`
+    : `<circle cx="40" cy="59" r="5" fill="#111"/><circle cx="60" cy="59" r="5" fill="#111"/><circle cx="41.5" cy="57.5" r="1.4" fill="#fff"/><circle cx="61.5" cy="57.5" r="1.4" fill="#fff"/>`}
+  <path d="M38 70 Q50 78 62 70" stroke="#6e0b0b" stroke-width="2" fill="none"/>
+  <path d="M41 69 v5 M47 71 v5 M53 71 v5 M59 69 v5" stroke="#6e0b0b" stroke-width="1.3"/>
+</g>`;
+const PHOTOS = {
+  p1: `<svg viewBox="0 0 300 300" role="img" aria-label="교실 책상 위, 선물 대신 놓인 검은 산타 인형">
+    <defs><radialGradient id="fl1" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>
+    <rect width="300" height="300" fill="#2a2e35"/>
+    <rect x="18" y="22" width="264" height="96" fill="#1e3a2d" stroke="#6b5232" stroke-width="6"/>
+    <path d="M40 60 q20 -14 40 0 t40 0" stroke="#9fb3a7" stroke-width="2" fill="none" opacity=".5"/>
+    <polygon points="10,205 290,205 300,300 0,300" fill="#8a6440"/>
+    <rect x="10" y="200" width="280" height="8" fill="#a37a52"/>
+    ${doll("translate(98,62) scale(1.05)", "o")}
+    <path d="M210 214 l26 -6 l6 12 l-24 8 z" fill="#c0392b" opacity=".85"/>
+    <rect width="300" height="300" fill="url(#fl1)"/>
+  </svg>`,
+  p2: `<svg viewBox="0 0 300 300" role="img" aria-label="사물함 안, 빼빼로 대신 앉아 있는 검은 산타 인형">
+    <defs><radialGradient id="fl2" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient></defs>
+    <rect width="300" height="300" fill="#6b747d"/>
+    <rect x="30" y="20" width="240" height="270" fill="#23272c"/>
+    <rect x="30" y="20" width="240" height="14" fill="#555d66"/>
+    <g stroke="#3a4047" stroke-width="4"><path d="M60 50 h40 M60 60 h40 M60 70 h40"/></g>
+    <rect x="30" y="230" width="240" height="8" fill="#4a5158"/>
+    ${doll("translate(104,78) rotate(-10 50 80)", "x")}
+    <rect x="190" y="210" width="44" height="20" rx="3" fill="#7a5230" opacity=".6"/>
+    <rect width="300" height="300" fill="url(#fl2)"/>
+  </svg>`
+};
+const AVC = { "나연": "#f08aa0", "재연": "#6aa7e8", "지연": "#8cc97a" };
+const fmtTime = d => (d.getHours() < 12 ? "오전 " : "오후 ") + ((d.getHours() % 12) || 12) + ":" + String(d.getMinutes()).padStart(2, "0");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const GROUP = 1;
+const chats = [
+  { name: "엄마", av: "👩", bg: "#ffe0e6", time: "오전 9:12", unread: 2,
+    msgs: [{who:"you",text:"밥은 먹었니?"},{who:"you",text:"오늘 춥대. 따뜻하게 입고 가"}] },
+  { name: "친구들 단톡방", av: "🎄", bg: "#e0f0ff", time: "어제", unread: 0, group: true,
+    msgs: [{day:"어제"},{who:"지연",text:"재연아 니 사물함에 내가 만든 빼빼로 넣어둠 ㅎㅎ"},{who:"재연",text:"오 ㄱㅅ"},{day:"오늘"}] },
+  { name: "김팀장님", av: "💼", bg: "#e8e8e8", time: "어제", unread: 0,
+    msgs: [{who:"you",text:"내일 회의 자료 부탁해요"},{who:"me",text:"네 오늘 중으로 공유드리겠습니다"}] },
+  { name: "나와의 채팅", av: "🙂", bg: "#fff6c2", time: "12월 10일", unread: 0,
+    msgs: [{who:"me",text:"장보기: 우유, 계란, 사과"}] },
+];
+const story = [
+  {who:"나연",text:"야 블랙산타 괴담 들음?"},
+  {who:"재연",text:"뭔데"},
+  {who:"나연",text:"크리스마스 이브에 선물이 사라지고, 그 자리에 인형이 놓여 있대. 그게 '블랙산타' 짓이래."},
+  {who:"나연",link:{url:"https://vkepitaph.tistory.com/341",title:"vkepitaph.tistory.com",desc:"vkepitaph.tistory.com/341"}},
+  {who:"나연",text:"이거 보고 말하셈."},
+  {wait:"link"},
+  {who:"나연",text:"여기 나오는 배수구함 철거하고 우리학교 세운 거래."},
+  {who:"나연",text:"근데 진짜 내가 교실에 둔 선물이 사라지고 이게 있었음."},
+  {who:"나연",img:"p1"},
+  {who:"재연",text:"헐 내 사물함도. 지연이 넣어둔 빼빼로 대신 이게 있음."},
+  {who:"재연",img:"p2"},
+  {who:"지연",text:"뭐야 진짜네. 이거 봐."},
+  {who:"지연",link:{virtual:true,title:"블랙산타를 찾아라",desc:"datamuje.event · 크리스마스 이브 이벤트"}},
+  {who:"지연",text:"블랙산타 찾으면 상품 준대. 사라진 선물도 찾을 수 있을지도?"},
+  {who:"재연",text:"야 나 그거 다른데서 발견함. 인형."},
+  {who:"재연",text:"2층 탈의실에 있던데?"},
+  {who:"나연",text:"거기 블랙산타 있는 거 아님? 2층 탈의실 가보자."},
+  {notice:"미션: 2층 탈의실에서 블랙산타의 인형을 찾아라"},
+];
+const INIT = JSON.stringify(chats[GROUP].msgs);
+const preview = m => m.notice ? m.notice : m.img ? "사진을 보냈습니다." : m.link ? (m.link.virtual ? m.link.title : m.link.url) : m.text;
+const fmtText = t => esc(t).replace(/@(\S+)/g, '<span class="mention">@$1</span>');
+
+function bubble(m) {
+  if (m.img) return `<div class="m you pic" data-img="${m.img}">${PHOTOS[m.img]}</div>`;
+  if (m.link && m.link.virtual) return `<button class="m link" data-vlink="1"><div class="lk-th" style="background:radial-gradient(circle,#b3121b,#1c0507)">블랙산타를 찾아라</div><div class="lk-tx"><div class="lk-t">${esc(m.link.title)}</div><div class="lk-d">${esc(m.link.desc)}</div></div></button>`;
+  if (m.link) return `<a class="m link" data-link="1" href="${esc(m.link.url)}" target="_blank" rel="noopener"><div class="lk-th" style="background:#2b2f36">🔗</div><div class="lk-tx"><div class="lk-t">${esc(m.link.title)}</div><div class="lk-d">${esc(m.link.desc)}</div></div></a>`;
+  return `<div class="m ${m.who === "me" ? "me" : "you"}">${fmtText(m.text)}</div>`;
+}
+function renderList() {
+  $("kList").innerHTML = "";
+  chats.forEach((c, i) => {
+    const real = c.msgs.filter(m => !m.day);
+    const el = document.createElement("div");
+    el.className = "k-item";
+    el.innerHTML = `<div class="k-av" style="background:${c.bg}">${c.av}</div>
+      <div class="k-body"><div class="k-name"></div><div class="k-msg"></div></div>
+      <div class="k-meta">${esc(c.time)}<br>${c.unread ? `<span class="k-badge">${c.unread}</span>` : ""}</div>`;
+    el.querySelector(".k-name").textContent = c.name + (c.group ? "  4" : "");
+    el.querySelector(".k-msg").textContent = real.length ? preview(real[real.length - 1]) : "";
+    el.onclick = () => openRoom(i);
+    $("kList").appendChild(el);
+  });
+}
+let current = -1, typingWho = null;
+const inGroup = () => current === GROUP && $("room").classList.contains("open") && $("kakao").classList.contains("open");
+function renderRoom() {
+  const c = chats[current];
+  $("rName").textContent = c.name;
+  $("pin").hidden = !(c.group && si >= story.length);
+  $("replay").hidden = !c.group;
+  let h = "", prev = null;
+  c.msgs.forEach(m => {
+    if (m.day) { h += `<div class="day-div">${esc(m.day)}</div>`; prev = null; return; }
+    if (m.notice) { h += `<div class="mission"><b>블랙산타를 찾아라</b><p>${esc(m.notice)}</p><small>사라진 선물 대신 놓인 검은 산타 인형을 찾으세요.</small></div>`; prev = null; return; }
+    if (m.who === "me" || !c.group) { h += bubble(m); prev = m.who; return; }
+    const first = prev !== m.who;
+    h += `<div class="grp">${first ? `<div class="av" style="background:${AVC[m.who] || "#999"}">${esc(m.who[0])}</div>` : `<div style="width:36px;flex-shrink:0"></div>`}
+      <div class="col">${first ? `<div class="nm">${esc(m.who)}</div>` : ""}${bubble(m)}</div></div>`;
+    prev = m.who;
+  });
+  if (c.group && typingWho) h += `<div class="typing">${esc(typingWho)} 님이 입력 중…</div>`;
+  if (c.group && si >= story.length) h += `<button class="end" data-replay="1">↻ 처음부터 다시 보기</button>`;
+  $("rMsgs").innerHTML = h;
+  $("rMsgs").scrollTop = $("rMsgs").scrollHeight;
+}
+function openRoom(i) { current = i; chats[i].unread = 0; renderRoom(); renderList(); $("room").classList.add("open"); }
+$("rBack").onclick = () => { $("room").classList.remove("open"); renderList(); };
+$("rForm").onsubmit = e => {
+  e.preventDefault();
+  const v = $("rInput").value.trim(); if (!v) return;
+  const c = chats[current];
+  c.msgs.push({who:"me", text:v});
+  c.time = fmtTime(new Date());
+  $("rInput").value = ""; renderRoom(); renderList();
+};
+$("rMsgs").addEventListener("click", e => {
+  const pic = e.target.closest("[data-img]");
+  if (pic) { $("viewer").innerHTML = PHOTOS[pic.dataset.img]; $("viewer").classList.add("show"); return; }
+  if (e.target.closest("[data-vlink]")) { $("web").classList.add("open"); return; }
+  if (e.target.closest("[data-replay]")) { replay(); return; }
+  if (e.target.closest("[data-link]")) linkOpened();
+});
+$("viewer").onclick = () => $("viewer").classList.remove("show");
+$("webClose").onclick = () => $("web").classList.remove("open");
+
+/* ---------- 알림 배너 ---------- */
+let notiTimer;
+function notify(m) {
+  $("notiT").textContent = chats[GROUP].name;
+  $("notiM").textContent = (m.who ? m.who + ": " : "") + preview(m);
+  $("noti").classList.add("show");
+  clearTimeout(notiTimer); notiTimer = setTimeout(() => $("noti").classList.remove("show"), 3500);
+}
+$("noti").onclick = () => { $("noti").classList.remove("show"); openKakao(); openRoom(GROUP); };
+
+/* ---------- 이야기 진행 ---------- */
+let si = 0, waiting = false, left = false, resumeT, storyT;
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({ si }));
+function deliver(m, quiet) {
+  const g = chats[GROUP];
+  g.msgs.push(m);
+  g.time = fmtTime(new Date());
+  if (!inGroup() && !quiet) { g.unread++; notify(m); }
+  chats.splice(GROUP, 1); chats.splice(GROUP, 0, g);
+}
+function step() {
+  if (si >= story.length) return;
+  const m = story[si];
+  if (m.wait) { waiting = true; return; }
+  const delay = m.notice ? 1200 : m.img ? 1600 : Math.min(2600, 700 + m.text?.length * 35 || 1100);
+  typingWho = m.who || null; if (inGroup()) renderRoom();
+  storyT = setTimeout(() => {
+    typingWho = null; deliver(m); si++;
+    if (inGroup()) renderRoom(); renderList();
+    storyT = setTimeout(step, 500);
+  }, delay);
+}
+function resume() {
+  if (!waiting) return;
+  waiting = false; si++; clearTimeout(resumeT);
+  storyT = setTimeout(step, 1200);
+}
+function linkOpened() {
+  if (!waiting) return;
+  left = false;
+  clearTimeout(resumeT);
+  resumeT = setTimeout(() => { if (!left) resume(); }, 2500);
+}
+addEventListener("blur", () => { left = true; });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) left = true;
+  else if (left && waiting) resume();
+});
+addEventListener("focus", () => { if (left && waiting) resume(); });
+
+function start(data) {
+  if (data?.si && data.si > story.length) data = {};
+  const n = Math.min(data?.si | 0, story.length);
+  for (let i = 0; i < n; i++) if (!story[i].wait) deliver(story[i], true);
+  si = n;
+  renderList();
+  if (story[si]?.wait) waiting = true;
+  else storyT = setTimeout(step, n ? 800 : 2500);
+}
+function replay() {
+  clearTimeout(storyT); clearTimeout(resumeT); clearTimeout(notiTimer);
+  const g = chats[GROUP];
+  g.msgs = JSON.parse(INIT); g.unread = 0; g.time = "어제";
+  si = 0; waiting = false; left = false; typingWho = null;
+  $("web").classList.remove("open"); $("viewer").classList.remove("show"); $("noti").classList.remove("show");
+  if (inGroup()) renderRoom();
+  start({});
+}
+$("replay").onclick = replay;
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+// 이 페이지는 홈 아이콘에서 바로 카카오톡으로 진입합니다.
+openKakao();
+$('kClose').onclick = () => { location.href = 'index.html'; };
+$('homeBar').onclick = () => { location.href = 'index.html'; };
+document.addEventListener('keydown', event => { if (event.key === 'Escape') location.href = 'index.html'; });
+</script>
+</body>
+</html>

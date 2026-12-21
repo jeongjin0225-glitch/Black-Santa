@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>모스 부호 · 인형 4</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body class="app-page">
+        <main class="app-shell">
+            <header class="page-head">
+                <a class="back" href="index.html">← 홈</a>
+                <h1>모스 부호</h1>
+            </header>
+            <div class="hint">BLACK SANTA　04 / THREE WORDS</div>
+            <section class="card">
+                <h2>신호를 세 단어로 해독하세요</h2>
+                <p class="hint">글자 사이는 공백, 단어 사이는 / 로 나눠 입력하세요.<br>예: .- / -.. / ...</p>
+                <textarea id="morse-input" class="field" placeholder="모스 부호 입력"></textarea>
+                <button class="action" id="decode-morse">해독하기</button>
+                <p id="morse-output" class="result" aria-live="polite"></p>
+                <p id="mission-status" class="hint"></p>
+                <a id="map-link" class="action map-action hidden" href="map.html">지도에서 위치 찾기</a>
+            </section>
+            <section class="card">
+                <h2>참고 표</h2>
+                <p class="hint">전체 모스 부호 표는 홈 화면의 사진 앱에 저장되어 있어요.</p>
+                <a class="text-link" href="photos.html">사진 앱에서 모스 부호 표 보기 →</a>
+            </section>
+        </main>
+        <script src="apps.js"></script>
+    </body>
+</html>
