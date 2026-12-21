@@ -389,6 +389,7 @@ const AVC = { "나연": "#f08aa0", "재연": "#6aa7e8", "지연": "#8cc97a" };
 const fmtTime = d => (d.getHours() < 12 ? "오전 " : "오후 ") + ((d.getHours() % 12) || 12) + ":" + String(d.getMinutes()).padStart(2, "0");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const GROUP = 1;
+const BLACK_SANTA = 4;
 const chats = [
   { name: "엄마", av: "👩", bg: "#ffe0e6", time: "오전 9:12", unread: 2,
     msgs: [{who:"you",text:"밥은 먹었니?"},{who:"you",text:"오늘 춥대. 따뜻하게 입고 가"}] },
@@ -398,6 +399,8 @@ const chats = [
     msgs: [{who:"you",text:"내일 회의 자료 부탁해요"},{who:"me",text:"네 오늘 중으로 공유드리겠습니다"}] },
   { name: "나와의 채팅", av: "🙂", bg: "#fff6c2", time: "12월 10일", unread: 0,
     msgs: [{who:"me",text:"장보기: 우유, 계란, 사과"}] },
+  { name: "블랙 산타", av: "🎅", bg: "#2a1718", time: "새 메시지", unread: 0,
+    msgs: [] },
 ];
 const story = [
   {who:"나연",text:"야 블랙산타 괴담 들음?"},
@@ -466,7 +469,7 @@ function renderRoom() {
   $("rMsgs").innerHTML = h;
   $("rMsgs").scrollTop = $("rMsgs").scrollHeight;
 }
-function openRoom(i) { current = i; chats[i].unread = 0; renderRoom(); renderList(); $("room").classList.add("open"); }
+function openRoom(i) { current = i; chats[i].unread = 0; saveStoryState(); renderRoom(); renderList(); $("room").classList.add("open"); }
 $("rBack").onclick = () => { $("room").classList.remove("open"); renderList(); };
 $("rForm").onsubmit = e => {
   e.preventDefault();
@@ -474,6 +477,7 @@ $("rForm").onsubmit = e => {
   const c = chats[current];
   c.msgs.push({who:"me", text:v});
   c.time = fmtTime(new Date());
+  saveStoryState();
   $("rInput").value = ""; renderRoom(); renderList();
 };
 $("rMsgs").addEventListener("click", e => {
@@ -497,7 +501,14 @@ function notify(m) {
 $("noti").onclick = () => { $("noti").classList.remove("show"); openKakao(); openRoom(GROUP); };
 
 /* ---------- 이야기 진행 ---------- */
+const STORY_STORAGE_KEY = "blackSantaKakaoState";
 let si = 0, waiting = false, left = false, resumeT, storyT;
+function saveStoryState() {
+  try { localStorage.setItem(STORY_STORAGE_KEY, JSON.stringify({
+    si, msgs: chats[GROUP].msgs, unread: chats[GROUP].unread, time: chats[GROUP].time, waiting,
+    blackSantaMsgs: chats[BLACK_SANTA].msgs, blackSantaUnread: chats[BLACK_SANTA].unread, blackSantaTime: chats[BLACK_SANTA].time
+  })); } catch (e) {}
+}
 const hot = window.claude?.hot;
 hot?.snapshot(() => ({ si }));
 function deliver(m, quiet) {
@@ -510,18 +521,18 @@ function deliver(m, quiet) {
 function step() {
   if (si >= story.length) return;
   const m = story[si];
-  if (m.wait) { waiting = true; return; }
+  if (m.wait) { waiting = true; saveStoryState(); return; }
   const delay = m.notice ? 1200 : m.img ? 1600 : Math.min(2600, 700 + m.text?.length * 35 || 1100);
   typingWho = m.who || null; if (inGroup()) renderRoom();
   storyT = setTimeout(() => {
-    typingWho = null; deliver(m); si++;
+    typingWho = null; deliver(m); si++; saveStoryState();
     if (inGroup()) renderRoom(); renderList();
     storyT = setTimeout(step, 500);
   }, delay);
 }
 function resume() {
   if (!waiting) return;
-  waiting = false; si++; clearTimeout(resumeT);
+  waiting = false; si++; saveStoryState(); clearTimeout(resumeT);
   storyT = setTimeout(step, 1200);
 }
 function linkOpened() {
@@ -538,25 +549,91 @@ document.addEventListener("visibilitychange", () => {
 addEventListener("focus", () => { if (left && waiting) resume(); });
 
 function start(data) {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(STORY_STORAGE_KEY) || "null"); } catch (e) {}
+  if (saved && Array.isArray(saved.msgs) && Number.isFinite(saved.si)) {
+    si = Math.min(Math.max(0, saved.si), story.length);
+    chats[GROUP].msgs = saved.msgs;
+    chats[GROUP].unread = saved.unread || 0;
+    chats[GROUP].time = saved.time || chats[GROUP].time;
+    chats[BLACK_SANTA].msgs = Array.isArray(saved.blackSantaMsgs) ? saved.blackSantaMsgs : [];
+    chats[BLACK_SANTA].unread = saved.blackSantaUnread || 0;
+    chats[BLACK_SANTA].time = saved.blackSantaTime || chats[BLACK_SANTA].time;
+    waiting = Boolean(saved.waiting) || Boolean(story[si]?.wait);
+    renderList();
+    if (!waiting && si < story.length) storyT = setTimeout(step, 500);
+    return;
+  }
   if (data?.si && data.si > story.length) data = {};
   const n = Math.min(data?.si | 0, story.length);
   for (let i = 0; i < n; i++) if (!story[i].wait) deliver(story[i], true);
   si = n;
   renderList();
   if (story[si]?.wait) waiting = true;
-  else storyT = setTimeout(step, n ? 800 : 2500);
+  saveStoryState();
+  if (!waiting && si < story.length) storyT = setTimeout(step, n ? 800 : 2500);
 }
 function replay() {
   clearTimeout(storyT); clearTimeout(resumeT); clearTimeout(notiTimer);
   const g = chats[GROUP];
   g.msgs = JSON.parse(INIT); g.unread = 0; g.time = "어제";
   si = 0; waiting = false; left = false; typingWho = null;
+  localStorage.removeItem(STORY_STORAGE_KEY);
   $("web").classList.remove("open"); $("viewer").classList.remove("show"); $("noti").classList.remove("show");
   if (inGroup()) renderRoom();
   start({});
 }
+function deliverPendingInstagramQrHint() {
+  if (localStorage.getItem("blackSantaInstagramQrHintPending") !== "yes") return;
+  if (localStorage.getItem("blackSantaInstagramQrHintDelivered") === "yes") {
+    localStorage.removeItem("blackSantaInstagramQrHintPending");
+    return;
+  }
+  chats[BLACK_SANTA].msgs.push({ who: "you", text: "세 번째 장소 힌트: 후관 4층 상담실 앞." });
+  chats[BLACK_SANTA].time = fmtTime(new Date());
+  chats[BLACK_SANTA].unread++;
+  localStorage.setItem("blackSantaInstagramQrHintDelivered", "yes");
+  localStorage.removeItem("blackSantaInstagramQrHintPending");
+  saveStoryState();
+  renderList();
+  openRoom(BLACK_SANTA);
+}
+
+function deliverPendingBlackSantaHints() {
+  let pending = [], sent = [];
+  try { pending = JSON.parse(localStorage.getItem("blackSantaPendingHints") || "[]"); } catch (e) {}
+  try { sent = JSON.parse(localStorage.getItem("blackSantaDeliveredHints") || "[]"); } catch (e) {}
+  if (!Array.isArray(pending) || !Array.isArray(sent)) return;
+  const hintText = {
+    1: "다음 인형의 위치 힌트: 2층 도서관 앞",
+    2: "다음 인형의 위치 힌트: 3층 탈의실",
+    3: "다음 인형의 위치 힌트: 상담실 앞",
+    4: "마지막 목적지 힌트: 1-8"
+  };
+  const fresh = pending.filter(number => hintText[number] && !sent.includes(number));
+  fresh.forEach(number => {
+    chats[BLACK_SANTA].msgs.push({who:"you", text:`미션 ${number} 통과를 확인했어.\n${hintText[number]}`});
+    chats[BLACK_SANTA].time = fmtTime(new Date());
+    sent.push(number);
+  });
+  if (fresh.length) {
+    const latest = fresh[fresh.length - 1];
+    localStorage.setItem("blackSantaHomeNotification", JSON.stringify({
+      message: hintText[latest], time: Date.now(), dismissed: false
+    }));
+  }
+  localStorage.setItem("blackSantaPendingHints", "[]");
+  localStorage.setItem("blackSantaDeliveredHints", JSON.stringify(sent));
+  if (fresh.length) {
+    chats[BLACK_SANTA].unread += fresh.length;
+    saveStoryState(); renderList(); openRoom(BLACK_SANTA);
+  }
+}
+
 $("replay").onclick = replay;
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+deliverPendingInstagramQrHint();
+deliverPendingBlackSantaHints();
 // 이 페이지는 홈 아이콘에서 바로 카카오톡으로 진입합니다.
 openKakao();
 $('kClose').onclick = () => { location.href = 'index.html'; };

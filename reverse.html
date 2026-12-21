@@ -1,1 +1,33 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>역재생 · 인형 2</title><link rel="stylesheet" href="style.css"></head><body class="app-page"><main class="app-shell"><header class="page-head"><a class="back" href="index.html">← 홈</a><h1>역재생 · 인형 2</h1></header><div class="hint">BLACK SANTA　02 / REVERSE AUDIO</div><section class="card"><h2>역재생 음원 해독</h2><p class="hint">제공된 음원이 준비되어 있어요. 버튼을 눌러 역재생으로 들어보세요.</p><audio id="audio-player" controls src="assets/AI_Voiceover_3_reversed.wav"></audio><label class="hint" for="audio-file">다른 음원으로 바꾸고 싶다면 파일을 선택하세요.</label><input id="audio-file" class="field" type="file" accept="audio/*"><button id="play-reverse" class="action">역재생하기</button><div id="audio-result" class="result">음성이 준비되면 역재생 버튼을 눌러 단서를 확인하세요.</div></section></main><script src="apps.js"></script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>주파수 맞추기 · 인형 2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-page">
+  <main class="app-shell">
+    <header class="page-head"><a class="back" href="index.html">← 홈</a><h1>주파수 맞추기</h1></header>
+    <div class="hint">BLACK SANTA　02 / WAVE MATCH</div>
+    <section class="card">
+      <h2>두 파동을 같은 모양으로 맞추세요</h2>
+      <p class="hint">기준 파동의 진폭과 파동 수를 살펴보고, 아래 파동을 조절하세요.</p>
+      <div class="wave-block">
+        <div class="wave-heading"><b>기준 파동</b><span>고정</span></div>
+        <svg class="wave-chart" viewBox="0 0 320 100" role="img" aria-label="고정된 기준 파동"><path class="wave-grid" d="M0 25H320 M0 50H320 M0 75H320 M40 0V100 M80 0V100 M120 0V100 M160 0V100 M200 0V100 M240 0V100 M280 0V100"/><path id="reference-wave" class="wave-line reference-wave" d=""/></svg>
+      </div>
+      <div class="wave-block">
+        <div class="wave-heading"><b>조절 파동</b><span>직접 맞춰보기</span></div>
+        <svg class="wave-chart" viewBox="0 0 320 100" role="img" aria-label="조절 중인 파동"><path class="wave-grid" d="M0 25H320 M0 50H320 M0 75H320 M40 0V100 M80 0V100 M120 0V100 M160 0V100 M200 0V100 M240 0V100 M280 0V100"/><path id="adjustable-wave" class="wave-line adjustable-wave" d=""/></svg>
+      </div>
+      <label class="wave-control" for="wave-amplitude"><span>진폭</span><output id="amplitude-value">35%</output></label>
+      <input id="wave-amplitude" class="wave-range" type="range" min="15" max="80" value="35" aria-label="조절 파동 진폭">
+      <label class="wave-control" for="wave-count"><span>파동 수 · 주파수</span><output id="wave-count-value">3회</output></label>
+      <input id="wave-count" class="wave-range" type="range" min="1" max="8" step="1" value="3" aria-label="조절 파동 파동 수">
+      <p id="wave-status" class="result" aria-live="polite">진폭과 파동 수를 조절해 기준 파동과 같은 모양을 만드세요.</p>
+    </section>
+  </main>
+  <script src="apps.js"></script>
+</body>
+</html>

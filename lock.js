@@ -9,5 +9,5 @@ let startY=null;
 function begin(event){startY=event.touches?event.touches[0].clientY:event.clientY}
 function finish(event){if(startY===null)return;const endY=event.changedTouches?event.changedTouches[0].clientY:event.clientY;const delta=startY-endY;startY=null;if(delta>55)unlock()}
 let moving=false;
-function unlock(){if(moving)return;moving=true;screen.classList.add('unlocking');setTimeout(()=>location.href='index.html',420)}
+function unlock(){if(moving)return;moving=true;sessionStorage.setItem('blackSantaJustUnlocked','yes');screen.classList.add('unlocking');setTimeout(()=>location.href='index.html',420)}
 screen.addEventListener('touchstart',begin,{passive:true});screen.addEventListener('touchend',finish,{passive:true});screen.addEventListener('pointerdown',begin);screen.addEventListener('pointerup',finish);
