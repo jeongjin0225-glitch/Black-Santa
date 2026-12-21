@@ -33,3 +33,33 @@ if(sessionStorage.getItem('blackSantaJustUnlocked')==='yes'){
   },2500);
 }
 addEventListener('storage',event=>{if(event.key==='blackSantaHomeNotification')renderHomeAlert()});
+
+
+// 미션 앱은 해당 QR을 카메라로 스캔한 뒤 열 수 있습니다.
+const missionAppLinks=[...document.querySelectorAll('[data-mission-app]')];
+const lockToast=document.querySelector('#toast');
+let lockToastTimer;
+function unlockedMissionApps(){
+  try{const value=JSON.parse(localStorage.getItem('blackSantaUnlockedApps')||'[]');return Array.isArray(value)?value:[]}catch(e){return[]}
+}
+function showLockedToast(){
+  if(!lockToast)return;
+  lockToast.textContent='앱이 잠겨 있습니다.';
+  lockToast.classList.add('show');
+  clearTimeout(lockToastTimer);
+  lockToastTimer=setTimeout(()=>lockToast.classList.remove('show'),2200);
+}
+function updateMissionAppLocks(){
+  const unlocked=unlockedMissionApps();
+  missionAppLinks.forEach(link=>{
+    const isLocked=!unlocked.includes(link.dataset.missionApp);
+    link.classList.toggle('is-locked',isLocked);
+    link.setAttribute('aria-label',isLocked?`${link.textContent.trim()} · 잠김`:link.textContent.trim());
+  });
+}
+missionAppLinks.forEach(link=>link.addEventListener('click',event=>{
+  if(!unlockedMissionApps().includes(link.dataset.missionApp)){event.preventDefault();showLockedToast()}
+}));
+updateMissionAppLocks();
+addEventListener('storage',event=>{if(event.key==='blackSantaUnlockedApps')updateMissionAppLocks()});
+if(sessionStorage.getItem('blackSantaLockedAttempt')==='yes'){sessionStorage.removeItem('blackSantaLockedAttempt');showLockedToast()}

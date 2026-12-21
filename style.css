@@ -56,3 +56,8 @@ dialog{width:min(92vw,390px);padding:24px;border:1px solid #ffffff25;border-radi
 
 /* 진폭과 파동 수를 맞추는 주파수 퍼즐 */
 .wave-block{margin:14px 0;padding:11px;border:1px solid #ffffff16;border-radius:14px;background:#090d0b}.wave-heading,.wave-control{display:flex;align-items:center;justify-content:space-between;gap:12px}.wave-heading{color:var(--ink);font-size:12px}.wave-heading span{color:var(--muted);font-size:10px}.wave-chart{display:block;width:100%;height:auto;margin-top:9px;border-radius:9px;background:#070a09}.wave-grid{fill:none;stroke:#ffffff14;stroke-width:1}.wave-line{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.reference-wave{stroke:#e66a63;filter:drop-shadow(0 0 4px #e66a6377)}.adjustable-wave{stroke:#e5c68a;filter:drop-shadow(0 0 4px #d9b88077)}.wave-control{margin:15px 0 5px;color:var(--ink);font-size:12px}.wave-control output{color:var(--gold);font-variant-numeric:tabular-nums}.wave-range{display:block;width:100%;accent-color:#d9b880}
+
+
+
+/* QR로 열기 전 미션 앱 잠금 표시 */
+.app.is-locked .icon{position:relative;filter:grayscale(.42);opacity:.78}.app.is-locked .icon::after{content:'🔒';position:absolute;right:-5px;bottom:-5px;width:21px;height:21px;display:grid;place-items:center;border:1px solid #ffffff30;border-radius:50%;background:#171a18;font-size:11px;box-shadow:0 2px 6px #0008}.app.is-locked>span:last-child{color:#c6c0b7}
