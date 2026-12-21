@@ -16,11 +16,8 @@
             <section class="card">
                 <h2>신호를 세 단어로 해독하세요</h2>
                 <p class="hint">글자 사이는 공백, 단어 사이는 / 로 나눠 입력하세요. 사진 앱의 모스 부호 표를 참고하세요.</p>
-                <div class="morse-clue" aria-label="해독할 모스 부호">
-                    <span>해독할 신호</span>
-                    <code>...- ....-<br>.-- ....-<br>-..- ....-</code>
-                    <small>세 단어를 해독한 뒤 지도에서 같은 코드가 적힌 장소를 찾으세요.</small>
-                </div>
+                <textarea id="morse-input" class="field" placeholder="모스 부호 입력"></textarea>
+                <button class="action" id="decode-morse">해독하기</button>
                 <p id="morse-output" class="result" aria-live="polite"></p>
                 <p id="mission-status" class="hint"></p>
                 <a id="map-link" class="action map-action hidden" href="map.html">지도에서 위치 찾기</a>
