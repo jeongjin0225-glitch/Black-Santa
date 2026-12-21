@@ -1,6 +1,22 @@
 /* 미션 앱 QR 잠금 */
 function unlockedMissionApps(){try{const value=JSON.parse(localStorage.getItem('blackSantaUnlockedApps')||'[]');return Array.isArray(value)?value:[]}catch(e){return[]}}
 function unlockMissionApp(id){const apps=unlockedMissionApps();if(!apps.includes(id)){apps.push(id);localStorage.setItem('blackSantaUnlockedApps',JSON.stringify(apps))}}
+const nativeQrId=new URLSearchParams(location.search).get('qr');
+const pageMissionIds={
+  '/anagram.html':'anagram',
+  '/reverse.html':'reverse',
+  '/mock-instagram.html':'mock-instagram',
+  '/frequency.html':'frequency'
+};
+const pageMissionId=pageMissionIds[location.pathname];
+if(nativeQrId&&pageMissionId===nativeQrId){
+  unlockMissionApp(nativeQrId);
+  recordMissionQR(nativeQrId);
+  if(nativeQrId==='mock-instagram'&&localStorage.getItem('blackSantaInstagramQrHintDelivered')!=='yes'){
+    localStorage.setItem('blackSantaInstagramQrHintPending','yes');
+    localStorage.setItem('blackSantaHomeNotification',JSON.stringify({title:'카카오톡 · 블랙 산타',message:'세 번째 장소 힌트가 도착했어요.',time:Date.now(),dismissed:false}));
+  }
+}
 const currentMissionApp=document.querySelector('#check')?'anagram':document.querySelector('#wave-amplitude')?'reverse':document.querySelector('#instagram-cleared')?'mock-instagram':document.querySelector('#decode-morse')?'frequency':null;
 if(currentMissionApp&&!unlockedMissionApps().includes(currentMissionApp)){sessionStorage.setItem('blackSantaLockedAttempt','yes');location.replace('index.html')}
 
@@ -145,15 +161,27 @@ if(startQR)startQR.onclick=async()=>{
       }
       for(const code of codes){
         const raw=code.rawValue.trim();
-        if(raw==='black-santa:intro'){
+        let urlCode=null;
+        try{
+          const scannedUrl=new URL(raw);
+          const allowedHost=scannedUrl.origin===location.origin||scannedUrl.hostname==='black-santa-five.vercel.app';
+          if(allowedHost){
+            urlCode=scannedUrl.searchParams.get('qr');
+            if(!urlCode){
+              const page=scannedUrl.pathname.split('/').filter(Boolean).pop()||'';
+              urlCode=page.replace(/\.html$/,'');
+            }
+          }
+        }catch(e){}
+        if(raw==='black-santa:intro'||urlCode==='intro'||urlCode==='lock'){
           stream.getTracks().forEach(track=>track.stop());
           localStorage.setItem('blackSantaIntroSeen','yes');
           location.href='lock.html';
           return;
         }
-        const finalQR=raw==='black-santa:final'||raw==='black-santa:credits'||/\/(?:final|credits)\.html(?:$|[?#])/.test(raw);
+        const finalQR=raw==='black-santa:final'||raw==='black-santa:credits'||urlCode==='final'||urlCode==='credits'||/\/(?:final|credits)\.html(?:$|[?#])/.test(raw);
         if(finalQR){if(finishWithFinalQR(status,stream))return;continue}
-        const match=raw.match(/^black-santa:(anagram|reverse|mock-instagram|frequency)$/);
+        const match=raw.match(/^black-santa:(anagram|reverse|mock-instagram|frequency)$/)||((['anagram','reverse','mock-instagram','frequency'].includes(urlCode))?[null,urlCode]:null);
         if(match){
           const id=match[1];unlockMissionApp(id);recordMissionQR(id);
           if(id==='mock-instagram'&&localStorage.getItem('blackSantaInstagramQrHintDelivered')!=='yes'){

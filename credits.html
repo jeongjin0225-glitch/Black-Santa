@@ -34,8 +34,17 @@
     </section>
   </main>
   <script>
-    const done=JSON.parse(localStorage.getItem('blackSantaMissions')||'[]');
-    if(done.length>=4){document.querySelector('#credits-content').hidden=false;document.querySelector('#credits-locked').style.display='none'}
+    let done=[];
+    try{done=JSON.parse(localStorage.getItem('blackSantaMissions')||'[]')}catch(e){}
+    if(!Array.isArray(done))done=[];
+    const ready=done.includes(1)&&done.includes(2)&&done.includes(3)&&localStorage.getItem('blackSantaMorseSolved')==='yes';
+    const finalQr=new URLSearchParams(location.search).get('qr')==='final';
+    if(finalQr&&ready&&!done.includes(4)){
+      done.push(4);done.sort();
+      localStorage.setItem('blackSantaMissions',JSON.stringify(done));
+      localStorage.setItem('blackSantaHomeNotification',JSON.stringify({title:'카카오톡 · 블랙 산타',message:'모든 미션을 통과했어. 마지막 크레딧을 확인해.',time:Date.now(),dismissed:false}));
+    }
+    if(done.includes(4)&&ready){document.querySelector('#credits-content').hidden=false;document.querySelector('#credits-locked').style.display='none'}
     else document.querySelector('#credits-locked').style.display='block';
   </script>
 </body>

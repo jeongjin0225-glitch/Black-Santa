@@ -1,1 +1,25 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>카메라</title><link rel="stylesheet" href="style.css"></head><body class="app-page"><main class="app-shell"><header class="page-head"><a class="back" href="index.html">← 홈</a><h1>카메라</h1></header><section class="card"><h2>인형 QR 스캔</h2><p class="hint">첫 안내 QR은 잠금화면을 열고, 미션 QR은 해당 단서 페이지를 엽니다.</p><video id="qr-camera" autoplay playsinline muted></video><button id="start-qr" class="action">카메라 시작</button><p id="camera-status" class="result">스캔 대기 중</p></section></main><script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script><script src="apps.js?v=qr-fallback-1"></script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QR 코드 열기 · BLACK SANTA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-page">
+  <main class="app-shell">
+    <header class="page-head"><a class="back" href="index.html">← 홈</a><h1>QR 코드 열기</h1></header>
+    <section class="card">
+      <div class="native-camera-icon" aria-hidden="true">📷</div>
+      <h2>기기 기본 카메라를 사용하세요</h2>
+      <p class="hint">이 앱에서는 QR을 직접 인식하지 않습니다. 휴대폰의 기본 카메라 앱을 열어 QR을 비추고, 화면에 나타나는 링크를 눌러주세요.</p>
+      <ol class="native-camera-steps">
+        <li>휴대폰 기본 카메라 앱을 엽니다.</li>
+        <li>BLACK SANTA QR 코드에 카메라를 비춥니다.</li>
+        <li>화면에 뜬 링크를 눌러 미션을 엽니다.</li>
+      </ol>
+      <p class="result">처음 안내 QR은 잠금화면으로, 미션 QR은 해당 앱으로 이동합니다.</p>
+    </section>
+  </main>
+</body>
+</html>
