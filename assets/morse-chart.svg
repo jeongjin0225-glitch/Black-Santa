@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1040" viewBox="0 0 760 1040">
+<rect width="760" height="1040" rx="24" fill="#eee5d4"/>
+<text x="380" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#26352e">INTERNATIONAL MORSE CODE</text>
+<text x="380" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#725d45">BLACK SANTA · FIELD REFERENCE</text>
+<rect x="58" y="125" width="310" height="640" rx="15" fill="#fffaf0" stroke="#9e8261" stroke-width="2"/>
+<line x1="73" y1="185" x2="353" y2="185" stroke="#ded2bd"/>
+<text x="83" y="170" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">A</text>
+<text x="158" y="170" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">.-</text>
+<line x1="73" y1="229" x2="353" y2="229" stroke="#ded2bd"/>
+<text x="83" y="214" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">B</text>
+<text x="158" y="214" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">-...</text>
+<line x1="73" y1="273" x2="353" y2="273" stroke="#ded2bd"/>
+<text x="83" y="258" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">C</text>
+<text x="158" y="258" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">-.-.</text>
+<line x1="73" y1="317" x2="353" y2="317" stroke="#ded2bd"/>
+<text x="83" y="302" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">D</text>
+<text x="158" y="302" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">-..</text>
+<line x1="73" y1="361" x2="353" y2="361" stroke="#ded2bd"/>
+<text x="83" y="346" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">E</text>
+<text x="158" y="346" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">.</text>
+<line x1="73" y1="405" x2="353" y2="405" stroke="#ded2bd"/>
+<text x="83" y="390" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">F</text>
+<text x="158" y="390" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">..-.</text>
+<line x1="73" y1="449" x2="353" y2="449" stroke="#ded2bd"/>
+<text x="83" y="434" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">G</text>
+<text x="158" y="434" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">--.</text>
+<line x1="73" y1="493" x2="353" y2="493" stroke="#ded2bd"/>
+<text x="83" y="478" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">H</text>
+<text x="158" y="478" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">....</text>
+<line x1="73" y1="537" x2="353" y2="537" stroke="#ded2bd"/>
+<text x="83" y="522" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">I</text>
+<text x="158" y="522" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">..</text>
+<line x1="73" y1="581" x2="353" y2="581" stroke="#ded2bd"/>
+<text x="83" y="566" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">J</text>
+<text x="158" y="566" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">.---</text>
+<line x1="73" y1="625" x2="353" y2="625" stroke="#ded2bd"/>
+<text x="83" y="610" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">K</text>
+<text x="158" y="610" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">-.-</text>
+<line x1="73" y1="669" x2="353" y2="669" stroke="#ded2bd"/>
+<text x="83" y="654" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">L</text>
+<text x="158" y="654" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">.-..</text>
+<line x1="73" y1="713" x2="353" y2="713" stroke="#ded2bd"/>
+<text x="83" y="698" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">M</text>
+<text x="158" y="698" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">--</text>
+<rect x="410" y="125" width="310" height="640" rx="15" fill="#fffaf0" stroke="#9e8261" stroke-width="2"/>
+<line x1="425" y1="185" x2="705" y2="185" stroke="#ded2bd"/>
+<text x="435" y="170" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">N</text>
+<text x="510" y="170" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">-.</text>
+<line x1="425" y1="229" x2="705" y2="229" stroke="#ded2bd"/>
+<text x="435" y="214" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">O</text>
+<text x="510" y="214" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">---</text>
+<line x1="425" y1="273" x2="705" y2="273" stroke="#ded2bd"/>
+<text x="435" y="258" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">P</text>
+<text x="510" y="258" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">.--.</text>
+<line x1="425" y1="317" x2="705" y2="317" stroke="#ded2bd"/>
+<text x="435" y="302" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">Q</text>
+<text x="510" y="302" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">--.-</text>
+<line x1="425" y1="361" x2="705" y2="361" stroke="#ded2bd"/>
+<text x="435" y="346" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">R</text>
+<text x="510" y="346" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">.-.</text>
+<line x1="425" y1="405" x2="705" y2="405" stroke="#ded2bd"/>
+<text x="435" y="390" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">S</text>
+<text x="510" y="390" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">...</text>
+<line x1="425" y1="449" x2="705" y2="449" stroke="#ded2bd"/>
+<text x="435" y="434" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">T</text>
+<text x="510" y="434" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">-</text>
+<line x1="425" y1="493" x2="705" y2="493" stroke="#ded2bd"/>
+<text x="435" y="478" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">U</text>
+<text x="510" y="478" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">..-</text>
+<line x1="425" y1="537" x2="705" y2="537" stroke="#ded2bd"/>
+<text x="435" y="522" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">V</text>
+<text x="510" y="522" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">...-</text>
+<line x1="425" y1="581" x2="705" y2="581" stroke="#ded2bd"/>
+<text x="435" y="566" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">W</text>
+<text x="510" y="566" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">.--</text>
+<line x1="425" y1="625" x2="705" y2="625" stroke="#ded2bd"/>
+<text x="435" y="610" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">X</text>
+<text x="510" y="610" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">-..-</text>
+<line x1="425" y1="669" x2="705" y2="669" stroke="#ded2bd"/>
+<text x="435" y="654" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">Y</text>
+<text x="510" y="654" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">-.--</text>
+<line x1="425" y1="713" x2="705" y2="713" stroke="#ded2bd"/>
+<text x="435" y="698" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#9e3438">Z</text>
+<text x="510" y="698" font-family="monospace" font-size="19" letter-spacing="2" fill="#26352e">--..</text>
+<text x="380" y="810" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#26352e">NUMBERS</text>
+<rect x="58" y="835" width="310" height="165" rx="15" fill="#fffaf0" stroke="#9e8261" stroke-width="2"/>
+<text x="86" y="865" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#9e3438">0</text><text x="158" y="865" font-family="monospace" font-size="18" letter-spacing="2" fill="#26352e">-----</text>
+<text x="86" y="892" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#9e3438">1</text><text x="158" y="892" font-family="monospace" font-size="18" letter-spacing="2" fill="#26352e">.----</text>
+<text x="86" y="919" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#9e3438">2</text><text x="158" y="919" font-family="monospace" font-size="18" letter-spacing="2" fill="#26352e">..---</text>
+<text x="86" y="946" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#9e3438">3</text><text x="158" y="946" font-family="monospace" font-size="18" letter-spacing="2" fill="#26352e">...--</text>
+<text x="86" y="973" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#9e3438">4</text><text x="158" y="973" font-family="monospace" font-size="18" letter-spacing="2" fill="#26352e">....-</text>
+<rect x="410" y="835" width="310" height="165" rx="15" fill="#fffaf0" stroke="#9e8261" stroke-width="2"/>
+<text x="438" y="865" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#9e3438">5</text><text x="510" y="865" font-family="monospace" font-size="18" letter-spacing="2" fill="#26352e">.....</text>
+<text x="438" y="892" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#9e3438">6</text><text x="510" y="892" font-family="monospace" font-size="18" letter-spacing="2" fill="#26352e">-....</text>
+<text x="438" y="919" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#9e3438">7</text><text x="510" y="919" font-family="monospace" font-size="18" letter-spacing="2" fill="#26352e">--...</text>
+<text x="438" y="946" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#9e3438">8</text><text x="510" y="946" font-family="monospace" font-size="18" letter-spacing="2" fill="#26352e">---..</text>
+<text x="438" y="973" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#9e3438">9</text><text x="510" y="973" font-family="monospace" font-size="18" letter-spacing="2" fill="#26352e">----.</text>
+</svg>
