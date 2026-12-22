@@ -100,14 +100,15 @@ if(morseInput&&!alreadyCleared){
   document.querySelector('#decode-morse').onclick=()=>{
     const raw=morseInput.value.trim();
     const words=raw?raw.split('/').map(word=>word.trim()).filter(Boolean).map(word=>word.split(/\s+/).map(code=>alphabet[code]||'?').join('')):[];
-    const valid=words.length===3&&words.every(word=>word.length>0&&!word.includes('?'));
+    const valid=words.length===2&&words.every(word=>/^\d+$/.test(word));
+    const correct=valid&&words[0]==='1'&&words[1]==='8';
     const output=document.querySelector('#morse-output');
     const status=document.querySelector('#mission-status');
-    if(!valid){output.textContent=words.length?`읽은 내용: ${words.join(' ')} — 정확한 세 단어가 되도록 다시 확인하세요.`:'모스 부호를 입력하세요. 단어는 / 로 구분합니다.';status.textContent='';document.querySelector('#map-link').classList.add('hidden');return}
-    output.textContent=`해독한 세 단어: ${words.join(' · ')}`;
+    if(!correct){output.textContent=valid?`해독한 숫자: ${words.join(' / ')} — 학년과 반을 다시 확인하세요.`:'두 숫자를 모스 부호로 입력하세요. 숫자 사이는 / 로 구분합니다.';status.textContent='';document.querySelector('#map-link').classList.add('hidden');return}
+    output.textContent='해독한 위치: 1학년 8반';
     localStorage.setItem('blackSantaMorseWords',JSON.stringify(words));
     localStorage.setItem('blackSantaMorseSolved','yes');
-    status.textContent='세 단어를 확인했어요. 마지막 QR을 스캔하면 미션이 완료됩니다.';
+    status.textContent='위치를 확인했어요. 마지막 QR을 스캔하면 미션이 완료됩니다.';
     document.querySelector('#map-link').classList.remove('hidden');
   };
 }
