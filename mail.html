@@ -607,7 +607,9 @@ function deliverPendingBlackSantaHints() {
     3: "다음 인형의 위치 힌트: 4층 \n 0010 0010 \n 0010 0011 \n 0010 0100 \n alphanumeric",
     4: "마지막 목적지 힌트: 1-8"
   };
-  const fresh = pending.filter(number => hintText[number] && !sent.includes(number));
+  const instagramQrHintDelivered = localStorage.getItem("blackSantaInstagramQrHintDelivered") === "yes";
+  if (instagramQrHintDelivered && pending.includes(3) && !sent.includes(3)) sent.push(3);
+  const fresh = pending.filter(number => hintText[number] && !sent.includes(number) && !(number === 3 && instagramQrHintDelivered));
   fresh.forEach(number => {
     chats[BLACK_SANTA].msgs.push({who:"you", text:`미션 ${number} 통과를 확인했어.\n${hintText[number]}`});
     chats[BLACK_SANTA].time = fmtTime(new Date());

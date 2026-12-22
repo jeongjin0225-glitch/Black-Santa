@@ -36,7 +36,6 @@ function showAlreadyCleared(number){
   return true;
 }
 const instagramHomeCleared=document.querySelector('#instagram-cleared');if(instagramHomeCleared&&completed().includes(3))instagramHomeCleared.textContent='이미 클리어한 미션입니다.';
-const instagramKakaoAlert=document.querySelector('#instagram-kakao-alert');if(instagramKakaoAlert&&localStorage.getItem('blackSantaInstagramQrHintPending')==='yes')instagramKakaoAlert.classList.remove('hidden');
 const alreadyCleared = document.querySelector('#check') ? showAlreadyCleared(1)
   : document.querySelector('#wave-amplitude') ? showAlreadyCleared(2)
   : document.querySelector('#black-santa') ? showAlreadyCleared(3)

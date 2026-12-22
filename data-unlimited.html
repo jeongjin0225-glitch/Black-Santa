@@ -9,6 +9,7 @@
 <body class="app-page">
   <main class="app-shell">
     <header class="page-head"><a class="back" href="mock-instagram.html">← 계정</a><h1>데이터 무제한</h1></header>
+    <a id="data-kakao-alert" class="instagram-kakao-alert hidden" href="mail.html">💬　블랙 산타가 카카오톡으로 장소 힌트를 보냈어요　<span>확인 ›</span></a>
     <section class="card profile-card">
       <div class="profile"><span class="avatar large">♟</span><div><b>데이터 무제한</b><p class="hint">@data_unlimited</p></div></div>
       <p class="hint">게시물 1　 팔로워 404　 팔로잉 12</p>
@@ -32,5 +33,14 @@
       <p class="binary-example"><b>예시</b>　<code>0011 0001</code> → <strong>31</strong><br><small>각 4비트 묶음을 숫자로 바꿔 이어 읽어요.</small></p>
     </section>
   </main>
+
+  <script>
+    const kakaoAlert=document.querySelector('#data-kakao-alert');
+    if(localStorage.getItem('blackSantaInstagramQrHintDelivered')!=='yes'){
+      localStorage.setItem('blackSantaInstagramQrHintPending','yes');
+      localStorage.setItem('blackSantaHomeNotification',JSON.stringify({title:'카카오톡 · 블랙 산타',message:'세 번째 장소 힌트가 도착했어요.',time:Date.now(),dismissed:false}));
+      kakaoAlert.classList.remove('hidden');
+    }
+  </script>
 </body>
 </html>
