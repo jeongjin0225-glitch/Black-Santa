@@ -95,8 +95,8 @@
   .room.open { transform: translateX(0); }
   .r-head { display: flex; align-items: center; gap: 10px; padding: 10px 16px; font-weight: 700; }
   .r-head button { background: none; border: none; font-size: 22px; cursor: pointer; }
-  .r-head #rBack { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #e8c27b; border-radius: 50%; background: #6f2028; color: #fff2d3; font-size: 27px; font-weight: 700; box-shadow: 0 2px 10px #0008; }
-  .r-head #rBack:hover, .r-head #rBack:focus-visible { background: #a33139; color: #fff; outline: 2px solid #f0d49e; outline-offset: 2px; }
+  .r-head #rBack { padding: 8px 0; border: 0; background: none; color: #d9b880; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .r-head #rBack:hover, .r-head #rBack:focus-visible { color: #fff2d3; text-decoration: underline; text-underline-offset: 3px; outline: none; }
   .r-head .replay { margin-left: auto; font-size: 13px; font-weight: 700; background: #fff; border-radius: 16px; padding: 8px 12px; min-height: 36px; }
   .end { align-self: center; margin: 14px 0 6px; background: #3c1e1e; color: #fee500; border: none; border-radius: 18px;
     padding: 10px 18px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
@@ -231,7 +231,7 @@
       <div class="k-tabs"><span>👤</span><span class="on">💬</span><span>🧭</span><span>🛍️</span><span>⋯</span></div>
 
       <div class="room" id="room">
-        <div class="r-head"><button id="rBack">‹</button><span id="rName"></span><button id="replay" class="replay" hidden>↻ 처음부터</button></div>
+        <div class="r-head"><button id="rBack" type="button">← 홈</button><span id="rName"></span><button id="replay" class="replay" hidden>↻ 처음부터</button></div>
         <div class="pin" id="pin" hidden>📍 공지 · 챌린지실 앞에서 블랙산타의 인형을 찾아라</div>
         <div class="r-msgs" id="rMsgs"></div>
         <form class="r-input" id="rForm"><input id="rInput" placeholder="메시지 입력" autocomplete="off"><button>전송</button></form>
@@ -451,7 +451,7 @@ function renderRoom() {
   $("rMsgs").scrollTop = $("rMsgs").scrollHeight;
 }
 function openRoom(i) { current = i; chats[i].unread = 0; saveStoryState(); renderRoom(); renderList(); $("room").classList.add("open"); }
-$("rBack").onclick = () => { $("room").classList.remove("open"); renderList(); };
+$("rBack").onclick = () => { location.href = "index.html"; };
 $("rForm").onsubmit = e => {
   e.preventDefault();
   const v = $("rInput").value.trim(); if (!v) return;
