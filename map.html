@@ -8,12 +8,12 @@
   <style>
     /* 지도 전용 스타일: 기준 화면 320 × 714 */
     body.app-page { min-height:100vh; padding:0; display:grid; place-items:center; }
-    .map-phone { width:min(100vw,320px); height:min(100vh,714px); min-height:0; overflow:hidden; }
+    .map-phone { width:min(100vw,320px); height:min(100dvh,714px); min-height:0; overflow:hidden; }
     .map-card { min-height:0; overflow:hidden; display:flex; flex-direction:column; }
     .map-scroll { flex:1; min-height:0; overflow:auto; }
     @media (min-width:600px) {
       body.app-page { padding:20px 0; }
-      .map-phone { width:320px; height:min(714px,94vh); min-height:560px; border:7px solid #282521; border-radius:36px; }
+      .map-phone { width:320px; height:min(714px,94vh); min-height:0; border:7px solid #282521; border-radius:36px; }
     }
     .map-scroll { overflow-x:auto; overflow-y:auto; padding-bottom:8px; width:100%; touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:#9e555d #171a18; }
     .map-pan-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:4px 0 7px; }
@@ -51,7 +51,7 @@
   </style>
 </head>
 <body class="app-page">
-  <main class="app-shell map-phone">
+  <main class="app-shell map-phone" style="background:linear-gradient(180deg,rgba(5,7,7,.38),rgba(5,7,7,.68)),url("assets/home-wallpaper.png") center 55%/cover no-repeat;">
     <header class="page-head"><a class="back" href="index.html">← 홈</a><h1>학교 지도</h1></header>
     <section class="card map-card">
       <h2>교실 배치도</h2>
@@ -70,4 +70,5 @@
     </section>
   </main>
   <script src="map.js"></script>
+  <script src="app-open.js"></script>
 </body></html>
