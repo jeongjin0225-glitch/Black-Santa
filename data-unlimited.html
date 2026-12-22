@@ -9,7 +9,6 @@
 <body class="app-page">
   <main class="app-shell">
     <header class="page-head"><a class="back" href="mock-instagram.html">← 계정</a><h1>데이터 무제한</h1></header>
-    <a id="data-kakao-alert" class="instagram-kakao-alert hidden" href="mail.html">💬　블랙 산타가 카카오톡으로 장소 힌트를 보냈어요　<span>확인 ›</span></a>
     <section class="card profile-card">
       <div class="profile"><span class="avatar large">♟</span><div><b>데이터 무제한</b><p class="hint">@data_unlimited</p></div></div>
       <p class="hint">게시물 1　 팔로워 404　 팔로잉 12</p>
@@ -34,13 +33,32 @@
     </section>
   </main>
 
+  <button id="data-kakao-alert" class="home-alert" type="button" aria-live="polite" aria-label="블랙 산타 카카오톡 알림 열기">
+    <span class="home-alert-icon"><span>TALK</span></span>
+    <span class="home-alert-copy"><b>카카오톡 · 블랙 산타</b><span id="data-kakao-alert-text">새 메시지가 도착했습니다.</span></span>
+    <span class="home-alert-close" aria-label="알림 닫기">×</span>
+  </button>
   <script>
     const kakaoAlert=document.querySelector('#data-kakao-alert');
+    const kakaoAlertText=document.querySelector('#data-kakao-alert-text');
+    function dismissKakaoAlert(){
+      const notification={title:'카카오톡 · 블랙 산타',message:kakaoAlertText.textContent,time:Date.now(),dismissed:true};
+      localStorage.setItem('blackSantaHomeNotification',JSON.stringify(notification));
+      kakaoAlert.classList.remove('show');
+    }
     if(localStorage.getItem('blackSantaInstagramQrHintDelivered')!=='yes'){
       localStorage.setItem('blackSantaInstagramQrHintPending','yes');
-      localStorage.setItem('blackSantaHomeNotification',JSON.stringify({title:'카카오톡 · 블랙 산타',message:'세 번째 장소 힌트가 도착했어요.',time:Date.now(),dismissed:false}));
-      kakaoAlert.classList.remove('hidden');
     }
+    setTimeout(()=>{
+      const notification={title:'카카오톡 · 블랙 산타',message:'블랙 산타가 카카오톡에 메시지를 남겼어요.',time:Date.now(),dismissed:false};
+      localStorage.setItem('blackSantaHomeNotification',JSON.stringify(notification));
+      kakaoAlertText.textContent=notification.message;
+      kakaoAlert.classList.add('show');
+    },2500);
+    kakaoAlert.addEventListener('click',event=>{
+      if(event.target.closest('.home-alert-close')){event.stopPropagation();dismissKakaoAlert();return}
+      dismissKakaoAlert();location.href='mail.html?open=black-santa';
+    });
   </script>
 </body>
 </html>

@@ -637,6 +637,7 @@ deliverPendingBlackSantaHints();
 openKakao();
 $('kClose').onclick = () => { location.href = 'index.html'; };
 $('homeBar').onclick = () => { location.href = 'index.html'; };
+if (new URLSearchParams(location.search).get('open') === 'black-santa') openRoom(BLACK_SANTA);
 document.addEventListener('keydown', event => { if (event.key === 'Escape') location.href = 'index.html'; });
 </script>
 </body>
