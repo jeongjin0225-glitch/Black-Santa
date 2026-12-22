@@ -12,6 +12,7 @@ const pageMissionId=pageMissionIds[location.pathname];
 if(nativeQrId&&pageMissionId===nativeQrId){
   unlockMissionApp(nativeQrId);
   recordMissionQR(nativeQrId);
+  if(nativeQrId==='frequency'&&!completed().includes(3))completeMission(3,false,false);
   if(nativeQrId==='mock-instagram'&&localStorage.getItem('blackSantaInstagramQrHintDelivered')!=='yes'){
     localStorage.setItem('blackSantaInstagramQrHintPending','yes');
     localStorage.setItem('blackSantaHomeNotification',JSON.stringify({title:'카카오톡 · 블랙 산타',message:'세 번째 장소 힌트가 도착했어요.',time:Date.now(),dismissed:false}));
@@ -23,7 +24,7 @@ if(currentMissionApp&&!unlockedMissionApps().includes(currentMissionApp)){sessio
 /* 미션 진행 기록 */
 const missionNames=['인형 1 · 음성 암호','인형 2 · 주파수 파형 맞추기','인형 3 · BLACKSANTA 게시물','인형 4 · 모스 부호 세 단어'];
 function completed(){return JSON.parse(localStorage.getItem('blackSantaMissions')||'[]')}
-function completeMission(number,redirect=true){const done=completed();if(!done.includes(number)){done.push(number);done.sort();localStorage.setItem('blackSantaMissions',JSON.stringify(done));localStorage.setItem('mailUpdated',String(Date.now()));localStorage.setItem('blackSantaHomeNotification',JSON.stringify({message:`미션 ${number}을 통과했어요. 다음 단서가 도착했어요.`,time:Date.now(),dismissed:false}));const pending=JSON.parse(localStorage.getItem('blackSantaPendingHints')||'[]');if(!pending.includes(number)){pending.push(number);pending.sort((a,b)=>a-b);localStorage.setItem('blackSantaPendingHints',JSON.stringify(pending))}}if(redirect)location.href='mail.html'}
+function completeMission(number,redirect=true,sendHint=true){const done=completed();if(!done.includes(number)){done.push(number);done.sort();localStorage.setItem('blackSantaMissions',JSON.stringify(done));localStorage.setItem('mailUpdated',String(Date.now()));localStorage.setItem('blackSantaHomeNotification',JSON.stringify({message:`미션 ${number}을 통과했어요. 다음 단서가 도착했어요.`,time:Date.now(),dismissed:false}));if(sendHint){const pending=JSON.parse(localStorage.getItem('blackSantaPendingHints')||'[]');if(!pending.includes(number)){pending.push(number);pending.sort((a,b)=>a-b);localStorage.setItem('blackSantaPendingHints',JSON.stringify(pending))}}}if(redirect)location.href='mail.html'}
 function showMissionMessage(text){const result=document.querySelector('.mission-result');if(result)result.textContent=text}
 function showAlreadyCleared(number){
   if(!completed().includes(number))return false;
@@ -180,6 +181,7 @@ if(startQR)startQR.onclick=async()=>{
         const match=raw.match(/^black-santa:(anagram|reverse|mock-instagram|frequency)$/)||((['anagram','reverse','mock-instagram','frequency'].includes(urlCode))?[null,urlCode]:null);
         if(match){
           const id=match[1];unlockMissionApp(id);recordMissionQR(id);
+          if(id==='frequency'&&!completed().includes(3))completeMission(3,false,false);
           if(id==='mock-instagram'&&localStorage.getItem('blackSantaInstagramQrHintDelivered')!=='yes'){
             localStorage.setItem('blackSantaInstagramQrHintPending','yes');
             localStorage.setItem('blackSantaHomeNotification',JSON.stringify({title:'카카오톡 · 블랙 산타',message:'세 번째 장소 힌트가 도착했어요.',time:Date.now(),dismissed:false}));
