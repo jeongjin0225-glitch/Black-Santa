@@ -112,10 +112,6 @@
   .r-input input { flex: 1; border: 1px solid #454a45; background:#202521; color:#eee9e1; border-radius: 18px; padding: 8px 14px; font-size: 14px; outline: none; }
   .r-input button { background: #d9b880; border: none; border-radius: 18px; padding: 0 14px; font-weight: 700; cursor: pointer; }
 
-  .toast { position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%);
-    background: rgba(0,0,0,.7); padding: 8px 16px; border-radius: 16px; font-size: 13px;
-    opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 70; white-space: nowrap; }
-  .toast.show { opacity: 1; }
 
   .m { white-space: pre-wrap; word-break: break-word; }
   .mention { color: #2a6bd6; font-weight: 700; }
@@ -271,8 +267,7 @@
         </div>
       </div>
     </div>
-    <div class="toast" id="toast"></div>
-    <div class="home-bar" id="homeBar" title="홈으로"></div>
+        <div class="home-bar" id="homeBar" title="홈으로"></div>
   </div>
 </div>
 
@@ -329,21 +324,9 @@ initWeather();
 setInterval(initWeather, 30 * 60 * 1000);
 
 /* ---------- 앱 열기/닫기 ---------- */
-function toast(msg) {
-  const t = $("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1400);
-}
 function setDark(on) { $("status").classList.toggle("dark", on); $("homeBar").classList.toggle("dark", on); }
 function openKakao() { $("home").classList.add("hidden"); $("kakao").classList.add("open"); setDark(true); }
-function goHome() {
-  $("room").classList.remove("open");
-  $("kakao").classList.remove("open"); $("home").classList.remove("hidden"); setDark(false);
-}
 $("kakaoApp").onclick = openKakao;
-$("kClose").onclick = goHome;
-$("homeBar").onclick = goHome;
-document.querySelectorAll(".app.disabled").forEach(b =>
-  b.onclick = () => toast(`${b.dataset.name} 앱은 준비 중이에요`));
 
 /* ---------- 카카오톡 채팅 목록 / 채팅방 ---------- */
 const doll = (tf, eyes) => `<g transform="${tf}">
@@ -425,8 +408,7 @@ const fmtText = t => esc(t).replace(/@(\S+)/g, '<span class="mention">@$1</span>
 
 function bubble(m) {
   if (m.img) return `<div class="m you pic" data-img="${m.img}">${PHOTOS[m.img]}</div>`;
-  if (m.link && m.link.virtual) return `<button class="m link" data-vlink="1"><div class="lk-th" style="background:radial-gradient(circle,#b3121b,#1c0507)">블랙산타를 찾아라</div><div class="lk-tx"><div class="lk-t">${esc(m.link.title)}</div><div class="lk-d">${esc(m.link.desc)}</div></div></button>`;
-  if (m.link) return `<a class="m link" data-link="1" href="${esc(m.link.url)}" target="_blank" rel="noopener"><div class="lk-th" style="background:#2b2f36">🔗</div><div class="lk-tx"><div class="lk-t">${esc(m.link.title)}</div><div class="lk-d">${esc(m.link.desc)}</div></div></a>`;
+  if (m.link?.virtual) return `<button class="m link" data-vlink="1"><div class="lk-th" style="background:radial-gradient(circle,#b3121b,#1c0507)">블랙산타를 찾아라</div><div class="lk-tx"><div class="lk-t">${esc(m.link.title)}</div><div class="lk-d">${esc(m.link.desc)}</div></div></button>`;
   return `<div class="m ${m.who === "me" ? "me" : "you"}">${fmtText(m.text)}</div>`;
 }
 function renderList() {
@@ -496,7 +478,6 @@ $("rMsgs").addEventListener("click", e => {
   if (pic) { $("viewer").innerHTML = PHOTOS[pic.dataset.img]; $("viewer").classList.add("show"); return; }
   if (e.target.closest("[data-vlink]")) { $("web").classList.add("open"); return; }
   if (e.target.closest("[data-replay]")) { replay(); return; }
-  if (e.target.closest("[data-link]")) linkOpened();
 });
 $("viewer").onclick = () => $("viewer").classList.remove("show");
 $("webClose").onclick = () => $("web").classList.remove("open");
@@ -513,15 +494,13 @@ $("noti").onclick = () => { $("noti").classList.remove("show"); openKakao(); ope
 
 /* ---------- 이야기 진행 ---------- */
 const STORY_STORAGE_KEY = "blackSantaKakaoState";
-let si = 0, waiting = false, left = false, resumeT, storyT;
+let si = 0, storyT;
 function saveStoryState() {
   try { localStorage.setItem(STORY_STORAGE_KEY, JSON.stringify({
-    si, msgs: chats[GROUP].msgs, unread: chats[GROUP].unread, time: chats[GROUP].time, waiting,
+    si, msgs: chats[GROUP].msgs, unread: chats[GROUP].unread, time: chats[GROUP].time,
     blackSantaMsgs: chats[BLACK_SANTA].msgs, blackSantaUnread: chats[BLACK_SANTA].unread, blackSantaTime: chats[BLACK_SANTA].time
   })); } catch (e) {}
 }
-const hot = window.claude?.hot;
-hot?.snapshot(() => ({ si }));
 function deliver(m, quiet) {
   const g = chats[GROUP];
   g.msgs.push(m);
@@ -532,7 +511,6 @@ function deliver(m, quiet) {
 function step() {
   if (si >= story.length) return;
   const m = story[si];
-  if (m.wait) { waiting = true; saveStoryState(); return; }
   const delay = m.notice ? 1200 : m.img ? 1600 : Math.min(2600, 700 + m.text?.length * 35 || 1100);
   typingWho = m.who || null; if (inGroup()) renderRoom();
   storyT = setTimeout(() => {
@@ -541,25 +519,7 @@ function step() {
     storyT = setTimeout(step, 500);
   }, delay);
 }
-function resume() {
-  if (!waiting) return;
-  waiting = false; si++; saveStoryState(); clearTimeout(resumeT);
-  storyT = setTimeout(step, 1200);
-}
-function linkOpened() {
-  if (!waiting) return;
-  left = false;
-  clearTimeout(resumeT);
-  resumeT = setTimeout(() => { if (!left) resume(); }, 2500);
-}
-addEventListener("blur", () => { left = true; });
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) left = true;
-  else if (left && waiting) resume();
-});
-addEventListener("focus", () => { if (left && waiting) resume(); });
-
-function start(data) {
+function start() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(STORY_STORAGE_KEY) || "null"); } catch (e) {}
   if (saved && Array.isArray(saved.msgs) && Number.isFinite(saved.si)) {
@@ -570,29 +530,23 @@ function start(data) {
     chats[BLACK_SANTA].msgs = Array.isArray(saved.blackSantaMsgs) ? saved.blackSantaMsgs : [];
     chats[BLACK_SANTA].unread = saved.blackSantaUnread || 0;
     chats[BLACK_SANTA].time = saved.blackSantaTime || chats[BLACK_SANTA].time;
-    waiting = Boolean(saved.waiting) || Boolean(story[si]?.wait);
     renderList();
-    if (!waiting && si < story.length) storyT = setTimeout(step, 500);
+    if (si < story.length) storyT = setTimeout(step, 500);
     return;
   }
-  if (data?.si && data.si > story.length) data = {};
-  const n = Math.min(data?.si | 0, story.length);
-  for (let i = 0; i < n; i++) if (!story[i].wait) deliver(story[i], true);
-  si = n;
   renderList();
-  if (story[si]?.wait) waiting = true;
   saveStoryState();
-  if (!waiting && si < story.length) storyT = setTimeout(step, n ? 800 : 2500);
+  if (si < story.length) storyT = setTimeout(step, 2500);
 }
 function replay() {
-  clearTimeout(storyT); clearTimeout(resumeT); clearTimeout(notiTimer);
+  clearTimeout(storyT); clearTimeout(notiTimer);
   const g = chats[GROUP];
   g.msgs = JSON.parse(INIT); g.unread = 0; g.time = "어제";
-  si = 0; waiting = false; left = false; typingWho = null;
+  si = 0; typingWho = null;
   localStorage.removeItem(STORY_STORAGE_KEY);
   $("web").classList.remove("open"); $("viewer").classList.remove("show"); $("noti").classList.remove("show");
   if (inGroup()) renderRoom();
-  start({});
+  start();
 }
 function deliverPendingInstagramQrHint() {
   if (localStorage.getItem("blackSantaInstagramQrHintPending") !== "yes") return;
@@ -600,7 +554,7 @@ function deliverPendingInstagramQrHint() {
     localStorage.removeItem("blackSantaInstagramQrHintPending");
     return;
   }
-  chats[BLACK_SANTA].msgs.push({ who: "you", text: "다음 인형의 위치 힌트: \n 0010 0010 \n 0010 0011 \n 0010 0100 \n 해독한 숫자를 나한테 보내" });
+  chats[BLACK_SANTA].msgs.push({ who: "you", text: "다음 인형의 위치 힌트: 4층 \n 0010 0010 \n 0010 0011 \n 0010 0100 \n alphanumeric" });
   chats[BLACK_SANTA].time = fmtTime(new Date());
   chats[BLACK_SANTA].unread++;
   localStorage.setItem("blackSantaInstagramQrHintDelivered", "yes");
@@ -644,7 +598,7 @@ function deliverPendingBlackSantaHints() {
 }
 
 $("replay").onclick = replay;
-hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+start();
 deliverPendingInstagramQrHint();
 deliverPendingBlackSantaHints();
 // 이 페이지는 홈 아이콘에서 바로 카카오톡으로 진입합니다.
@@ -652,7 +606,6 @@ openKakao();
 $('kClose').onclick = () => { location.href = 'index.html'; };
 $('homeBar').onclick = () => { location.href = 'index.html'; };
 if (new URLSearchParams(location.search).get('open') === 'black-santa') openRoom(BLACK_SANTA);
-document.addEventListener('keydown', event => { if (event.key === 'Escape') location.href = 'index.html'; });
 </script>
 </body>
 </html>
