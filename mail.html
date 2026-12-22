@@ -604,7 +604,7 @@ function deliverPendingBlackSantaHints() {
   const hintText = {
     1: "다음 인형의 위치 힌트: 2층 도서관 앞",
     2: "다음 인형의 위치 힌트: 3층 탈의실",
-    3: "다음 인형의 위치 힌트: 4층 \n 0010 0010 \n 0010 0011 \n 0010 0100",
+    3: "다음 인형의 위치 힌트: 4층 \n 0010 0010 \n 0010 0011 \n 0010 0100 \n alphanumeric",
     4: "마지막 목적지 힌트: 1-8"
   };
   const fresh = pending.filter(number => hintText[number] && !sent.includes(number));
