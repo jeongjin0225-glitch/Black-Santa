@@ -95,6 +95,8 @@
   .room.open { transform: translateX(0); }
   .r-head { display: flex; align-items: center; gap: 10px; padding: 10px 16px; font-weight: 700; }
   .r-head button { background: none; border: none; font-size: 22px; cursor: pointer; }
+  .r-head #rBack { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #e8c27b; border-radius: 50%; background: #6f2028; color: #fff2d3; font-size: 27px; font-weight: 700; box-shadow: 0 2px 10px #0008; }
+  .r-head #rBack:hover, .r-head #rBack:focus-visible { background: #a33139; color: #fff; outline: 2px solid #f0d49e; outline-offset: 2px; }
   .r-head .replay { margin-left: auto; font-size: 13px; font-weight: 700; background: #fff; border-radius: 16px; padding: 8px 12px; min-height: 36px; }
   .end { align-self: center; margin: 14px 0 6px; background: #3c1e1e; color: #fee500; border: none; border-radius: 18px;
     padding: 10px 18px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
@@ -173,7 +175,7 @@
   .k-header { justify-content: flex-start; gap: 14px; padding: 10px 18px; border-bottom: 1px solid #ffffff16; }
   .k-header button { padding: 7px 0; color: #d9b880; font-size: 13px; white-space: nowrap; }
   .k-header h1 { color: #eee9e1; font-size: 20px; }
-  .kakao { background: radial-gradient(ellipse at 85% 8%, #342022 0, transparent 42%), #111613; }
+  .kakao { background: linear-gradient(180deg,rgba(5,7,7,.42),rgba(5,7,7,.68)),url('assets/home-wallpaper.png') center 55%/cover no-repeat; }
   .k-tabs { color: #d9b880; }
   .home-bar { cursor: pointer; }
 </style>
