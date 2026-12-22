@@ -31,7 +31,7 @@
 <body class="app-page">
   <main class="app-shell credits-shell">
     <header class="page-head"><a class="back" href="index.html">← 홈</a><h1>마지막 크레딧</h1></header>
-    <section id="credits-locked" class="card credits-locked"><h2>아직 도착할 수 없어요</h2><p class="hint">미션 1·2·3을 통과하고 모스부호를 해독한 뒤 마지막 QR을 스캔하세요.</p></section>
+    <section id="credits-locked" class="card credits-locked"><h2>아직 도착할 수 없어요</h2><p class="hint">미션 1·2를 통과하고 모스부호 QR을 스캔한 뒤 마지막 QR을 찍으세요.</p></section>
     <section id="final-success" class="final-success" aria-live="polite" hidden>
       <div class="success-mark">✓</div>
       <p class="success-kicker">BLACK SANTA · MISSION COMPLETE</p>
@@ -55,7 +55,7 @@
     let done=[];
     try{done=JSON.parse(localStorage.getItem('blackSantaMissions')||'[]')}catch(e){}
     if(!Array.isArray(done))done=[];
-    const ready=done.includes(1)&&done.includes(2)&&done.includes(3)&&localStorage.getItem('blackSantaMorseSolved')==='yes';
+    const ready=done.includes(1)&&done.includes(2)&&done.includes(3);
     const finalQr=new URLSearchParams(location.search).get('qr')==='final';
     const locked=document.querySelector('#credits-locked');
     const success=document.querySelector('#final-success');

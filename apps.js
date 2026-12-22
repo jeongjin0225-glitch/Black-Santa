@@ -18,7 +18,7 @@ if(nativeQrId&&pageMissionId===nativeQrId){
     localStorage.setItem('blackSantaHomeNotification',JSON.stringify({title:'카카오톡 · 블랙 산타',message:'세 번째 장소 힌트가 도착했어요.',time:Date.now(),dismissed:false}));
   }
 }
-const currentMissionApp=document.querySelector('#check')?'anagram':document.querySelector('#wave-amplitude')?'reverse':document.querySelector('#instagram-cleared')?'mock-instagram':document.querySelector('#decode-morse')?'frequency':null;
+const currentMissionApp=document.querySelector('#check')?'anagram':document.querySelector('#wave-amplitude')?'reverse':document.querySelector('#instagram-cleared')?'mock-instagram':(document.querySelector('#decode-morse')||pageMissionId==='frequency')?'frequency':null;
 if(currentMissionApp&&!unlockedMissionApps().includes(currentMissionApp)){sessionStorage.setItem('blackSantaLockedAttempt','yes');location.replace('index.html')}
 
 /* 미션 진행 기록 */
@@ -40,7 +40,7 @@ const instagramKakaoAlert=document.querySelector('#instagram-kakao-alert');if(in
 const alreadyCleared = document.querySelector('#check') ? showAlreadyCleared(1)
   : document.querySelector('#wave-amplitude') ? showAlreadyCleared(2)
   : document.querySelector('#black-santa') ? showAlreadyCleared(3)
-  : document.querySelector('#decode-morse') ? showAlreadyCleared(4) : false;
+  : pageMissionId==='frequency' ? showAlreadyCleared(4) : false;
 
 // 인형 1 음성: 페이지 진입 시 자동 재생을 시도합니다.
 const clueAudio=document.querySelector('#clue-audio');
@@ -94,25 +94,7 @@ if(amplitudeControl&&waveCountControl&&!alreadyCleared){
   updateWave();
 }
 
-// 미션 4: 모스 부호를 해독해 정확히 세 단어를 얻으면 통과
-const morseInput=document.querySelector('#morse-input');
-if(morseInput&&!alreadyCleared){
-  const alphabet={'.-':'A','-...':'B','-.-.':'C','-..':'D','.':'E','..-.':'F','--.':'G','....':'H','..':'I','.---':'J','-.-':'K','.-..':'L','--':'M','-.':'N','---':'O','.--.':'P','--.-':'Q','.-.':'R','...':'S','-':'T','..-':'U','...-':'V','.--':'W','-..-':'X','-.--':'Y','--..':'Z','-----':'0','.----':'1','..---':'2','...--':'3','....-':'4','.....':'5','-....':'6','--...':'7','---..':'8','----.':'9'};
-  document.querySelector('#decode-morse').onclick=()=>{
-    const raw=morseInput.value.trim();
-    const words=raw?raw.split('/').map(word=>word.trim()).filter(Boolean).map(word=>word.split(/\s+/).map(code=>alphabet[code]||'?').join('')):[];
-    const valid=words.length===2&&words.every(word=>/^\d+$/.test(word));
-    const correct=valid&&words[0]==='1'&&words[1]==='8';
-    const output=document.querySelector('#morse-output');
-    const status=document.querySelector('#mission-status');
-    if(!correct){output.textContent=valid?`해독한 숫자: ${words.join(' / ')} — 학년과 반을 다시 확인하세요.`:'두 숫자를 모스 부호로 입력하세요. 숫자 사이는 / 로 구분합니다.';status.textContent='';document.querySelector('#map-link').classList.add('hidden');return}
-    output.textContent='해독한 위치: 1학년 8반';
-    localStorage.setItem('blackSantaMorseWords',JSON.stringify(words));
-    localStorage.setItem('blackSantaMorseSolved','yes');
-    status.textContent='위치를 확인했어요. 마지막 QR을 스캔하면 미션이 완료됩니다.';
-    document.querySelector('#map-link').classList.remove('hidden');
-  };
-}
+// 미션 4는 마지막 크레딧 QR 스캔으로 완료됩니다.
 
 // 사진 앱에 사용자가 고른 단서 이미지를 보관
 const photoUpload=document.querySelector('#photo-upload');function renderPhotos(){const grid=document.querySelector('#photo-grid');if(!grid)return;grid.innerHTML='';JSON.parse(localStorage.getItem('cluePhotos')||'[]').forEach(src=>{const image=new Image();image.src=src;grid.append(image)})}if(photoUpload)photoUpload.onchange=()=>{const saved=JSON.parse(localStorage.getItem('cluePhotos')||'[]');[...photoUpload.files].forEach(file=>{const reader=new FileReader();reader.onload=()=>{saved.push(reader.result);localStorage.setItem('cluePhotos',JSON.stringify(saved));renderPhotos()};reader.readAsDataURL(file)})};renderPhotos();
@@ -126,7 +108,7 @@ function recordMissionQR(id){
 }
 function finishWithFinalQR(status,stream){
   const done=completed();
-  const ready=done.includes(1)&&done.includes(2)&&done.includes(3)&&localStorage.getItem('blackSantaMorseSolved')==='yes';
+  const ready=done.includes(1)&&done.includes(2)&&done.includes(3);
   if(!ready){status.textContent=`아직 마지막 QR을 열 수 없어요 (${done.length*25}%). 앞 미션을 통과하고 모스 부호 세 단어를 해독하세요.`;return false}
   if(!done.includes(4))completeMission(4,false);
   stream.getTracks().forEach(track=>track.stop());location.href='credits.html?qr=final';return true;
