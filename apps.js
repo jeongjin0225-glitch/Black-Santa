@@ -129,7 +129,7 @@ function finishWithFinalQR(status,stream){
   const ready=done.includes(1)&&done.includes(2)&&done.includes(3)&&localStorage.getItem('blackSantaMorseSolved')==='yes';
   if(!ready){status.textContent=`아직 마지막 QR을 열 수 없어요 (${done.length*25}%). 앞 미션을 통과하고 모스 부호 세 단어를 해독하세요.`;return false}
   if(!done.includes(4))completeMission(4,false);
-  stream.getTracks().forEach(track=>track.stop());location.href='credits.html';return true;
+  stream.getTracks().forEach(track=>track.stop());location.href='credits.html?qr=final';return true;
 }
 const startQR=document.querySelector('#start-qr');
 if(startQR)startQR.onclick=async()=>{

@@ -7,7 +7,7 @@
   <title>BLACK SANTA · Credits</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .credits-screen{min-height:calc(100vh - 40px);position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 75%,#492426 0,transparent 35%),linear-gradient(160deg,#141817,#090d0c 70%,#171211)}
+    .credits-screen{min-height:0;flex:1;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 75%,#492426 0,transparent 35%),linear-gradient(160deg,#141817,#090d0c 70%,#171211)}
     .credits-roll{padding:40px 20px;animation:roll 38s linear infinite}
     .credits-roll h1{font-size:36px;letter-spacing:5px;color:#caa96d}
     .credits-roll h2{margin-top:70px;font-size:19px;color:#d9b880}
@@ -16,12 +16,30 @@
     @keyframes roll{from{transform:translateY(60vh)}to{transform:translateY(-115%)}}
     .credits-home{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2}
     .credits-locked{display:none}
+    .final-success{flex:1;min-height:0;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 55%,#25392d 0,transparent 55%),linear-gradient(160deg,#171a18,#0b0e0c)}
+    .final-success[hidden]{display:none}
+    .success-mark{width:62px;height:62px;display:grid;place-items:center;border:1px solid #d9b88088;border-radius:50%;background:#d9b88020;color:#f0d7a6;font-size:34px;animation:success-pop .35s ease-out}
+    .success-kicker{margin:24px 0 8px;color:#bcbab3;font-size:9px;letter-spacing:1.6px}
+    .final-success h2{margin:0 0 4px;color:#eee9e1;font-size:17px;font-weight:500}
+    .final-success strong{font-size:76px;line-height:1;color:#f3e6cb;font-variant-numeric:tabular-nums}.final-success strong span{font-size:.48em;color:#d9b880}
+    .success-bar{width:100%;height:8px;margin:20px 0 12px;overflow:hidden;border-radius:99px;background:#ffffff1c}.success-bar i{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8f4545,#d9b880);animation:success-fill .8s ease-out}
+    .success-message{color:#d7d0c6;font-size:12px;line-height:1.8}
+    @keyframes success-pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+    @keyframes success-fill{from{width:0}to{width:100%}}
   </style>
 </head>
 <body class="app-page">
   <main class="app-shell credits-shell">
     <header class="page-head"><a class="back" href="index.html">← 홈</a><h1>마지막 크레딧</h1></header>
-    <section id="credits-locked" class="card credits-locked"><h2>아직 도착할 수 없어요</h2><p class="hint">네 미션을 모두 통과하고 성취율 100%를 달성한 뒤 QR을 스캔하세요.</p></section>
+    <section id="credits-locked" class="card credits-locked"><h2>아직 도착할 수 없어요</h2><p class="hint">미션 1·2·3을 통과하고 모스부호를 해독한 뒤 마지막 QR을 스캔하세요.</p></section>
+    <section id="final-success" class="final-success" aria-live="polite" hidden>
+      <div class="success-mark">✓</div>
+      <p class="success-kicker">BLACK SANTA · MISSION COMPLETE</p>
+      <h2>성취율</h2>
+      <strong>100<span>%</span></strong>
+      <div class="success-bar"><i></i></div>
+      <p class="success-message">모든 미션을 완료했습니다.<br>잠시 후 크레딧이 시작됩니다.</p>
+    </section>
     <section id="credits-content" class="credits-screen" hidden>
       <div class="credits-roll">
         <h1>BLACK SANTA</h1>
@@ -39,13 +57,24 @@
     if(!Array.isArray(done))done=[];
     const ready=done.includes(1)&&done.includes(2)&&done.includes(3)&&localStorage.getItem('blackSantaMorseSolved')==='yes';
     const finalQr=new URLSearchParams(location.search).get('qr')==='final';
-    if(finalQr&&ready&&!done.includes(4)){
-      done.push(4);done.sort();
-      localStorage.setItem('blackSantaMissions',JSON.stringify(done));
-      localStorage.setItem('blackSantaHomeNotification',JSON.stringify({title:'카카오톡 · 블랙 산타',message:'모든 미션을 통과했어. 마지막 크레딧을 확인해.',time:Date.now(),dismissed:false}));
+    const locked=document.querySelector('#credits-locked');
+    const success=document.querySelector('#final-success');
+    const credits=document.querySelector('#credits-content');
+    if(finalQr&&ready){
+      if(!done.includes(4)){
+        done.push(4);done.sort();
+        localStorage.setItem('blackSantaMissions',JSON.stringify(done));
+        localStorage.setItem('blackSantaHomeNotification',JSON.stringify({title:'카카오톡 · 블랙 산타',message:'모든 미션을 통과했어. 크레딧을 확인해.',time:Date.now(),dismissed:false}));
+      }
+      locked.style.display='none';
+      success.hidden=false;
+      setTimeout(()=>{success.hidden=true;credits.hidden=false},2000);
+    }else if(done.includes(4)&&ready){
+      locked.style.display='none';
+      credits.hidden=false;
+    }else{
+      locked.style.display='block';
     }
-    if(done.includes(4)&&ready){document.querySelector('#credits-content').hidden=false;document.querySelector('#credits-locked').style.display='none'}
-    else document.querySelector('#credits-locked').style.display='block';
   </script>
 </body>
 </html>
