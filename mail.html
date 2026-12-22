@@ -476,6 +476,20 @@ $("rForm").onsubmit = e => {
   c.time = fmtTime(new Date());
   saveStoryState();
   $("rInput").value = ""; renderRoom(); renderList();
+
+  // 산타에게 숫자 해독 결과를 보내면 다음 힌트를 한 번만 전달한다.
+  const decoded = v.replace(/\s+/g, "");
+  const hint = "22 23 24의 알파벳";
+  if (current === BLACK_SANTA && decoded === "222324" && !c.msgs.some(m => m.who === "you" && m.text === hint)) {
+    setTimeout(() => {
+      c.msgs.push({who:"you", text:hint});
+      c.time = fmtTime(new Date());
+      if (current !== BLACK_SANTA) c.unread++;
+      saveStoryState();
+      if (current === BLACK_SANTA) renderRoom();
+      renderList();
+    }, 700);
+  }
 };
 $("rMsgs").addEventListener("click", e => {
   const pic = e.target.closest("[data-img]");
@@ -604,7 +618,7 @@ function deliverPendingBlackSantaHints() {
   const hintText = {
     1: "다음 인형의 위치 힌트: 2층 도서관 앞",
     2: "다음 인형의 위치 힌트: 3층 탈의실",
-    3: "다음 인형의 위치 힌트: 4층 \n 0010 0010 \n 0010 0011 \n 0010 0100 \n alphanumeric",
+    3: "다음 인형의 위치 힌트: \n 0010 0010 \n 0010 0011 \n 0010 0100 \n 해독한 숫자를 나한테 보내",
     4: "마지막 목적지 힌트: 1-8"
   };
   const instagramQrHintDelivered = localStorage.getItem("blackSantaInstagramQrHintDelivered") === "yes";
