@@ -40,10 +40,6 @@ const alreadyCleared = document.querySelector('#check') ? showAlreadyCleared(1)
   : document.querySelector('#wave-amplitude') ? showAlreadyCleared(2)
   : document.querySelector('#black-santa') ? showAlreadyCleared(3)
   : document.querySelector('#decode-morse') ? showAlreadyCleared(4) : false;
-function tryCompleteInstagram(){
-  const scans=JSON.parse(localStorage.getItem('blackSantaScannedQRs')||'[]');
-  if(localStorage.getItem('blackSantaInstagramSolved')==='yes'&&scans.length>=4&&!completed().includes(3)){completeMission(3,false);showAlreadyCleared(3)}
-}
 
 // 인형 1 음성: 페이지 진입 시 자동 재생을 시도합니다.
 const clueAudio=document.querySelector('#clue-audio');
@@ -58,7 +54,7 @@ const check=document.querySelector('#check');if(check&&!alreadyCleared)check.onc
 
 // 인스타 계정 화면에서 BLACKSANTA 게시물을 열고 두 이미지의 이진수를 각각 해독해야 통과
 const post=document.querySelector('#black-santa');if(post)post.onclick=()=>document.querySelector('#binary-clues').classList.remove('hidden');
-const decodedBinary=new Set();document.querySelectorAll('.decode-binary').forEach(button=>button.onclick=()=>{const id=button.dataset.target;const out=id==='binary-one'?'out-one':'out-two';const bits=document.querySelector('#'+id).value.replace(/\s/g,'');const bytes=bits.match(/[01]{8}/g)||[];const decoded=bytes.map(byte=>String.fromCharCode(parseInt(byte,2))).join('');document.querySelector('#'+out).textContent=decoded||'8자리 단위의 이진수를 입력하세요.';if(decoded)decodedBinary.add(id);if(decodedBinary.has('binary-one')&&decodedBinary.has('binary-two')){localStorage.setItem('blackSantaInstagramSolved','yes');document.querySelector('#binary-clues .hint')?.insertAdjacentText('beforeend',' 두 단서를 확인했어요. 4번째 QR 스캔 때 미션이 완료됩니다.');tryCompleteInstagram()}});
+const decodedBinary=new Set();document.querySelectorAll('.decode-binary').forEach(button=>button.onclick=()=>{const id=button.dataset.target;const out=id==='binary-one'?'out-one':'out-two';const bits=document.querySelector('#'+id).value.replace(/\s/g,'');const bytes=bits.match(/[01]{8}/g)||[];const decoded=bytes.map(byte=>String.fromCharCode(parseInt(byte,2))).join('');document.querySelector('#'+out).textContent=decoded||'8자리 단위의 이진수를 입력하세요.';if(decoded)decodedBinary.add(id);if(decodedBinary.has('binary-one')&&decodedBinary.has('binary-two')){localStorage.setItem('blackSantaInstagramSolved','yes');document.querySelector('#binary-clues .hint')?.insertAdjacentText('beforeend',' 이진수 단서를 확인했어요.')}});
 
 // 미션 2: 진폭과 파동 수를 조절해 고정 파형과 일치시키면 통과
 const amplitudeControl=document.querySelector('#wave-amplitude');
@@ -125,7 +121,6 @@ function recordMissionQR(id){
   let scans=[];try{scans=JSON.parse(localStorage.getItem('blackSantaScannedQRs')||'[]')}catch(e){}
   if(!scans.includes(id))scans.push(id);
   localStorage.setItem('blackSantaScannedQRs',JSON.stringify(scans));
-  if(scans.length>=4&&localStorage.getItem('blackSantaInstagramSolved')==='yes'&&!completed().includes(3))completeMission(3,false);
 }
 function finishWithFinalQR(status,stream){
   const done=completed();
