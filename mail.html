@@ -231,7 +231,7 @@
       <div class="k-tabs"><span>👤</span><span class="on">💬</span><span>🧭</span><span>🛍️</span><span>⋯</span></div>
 
       <div class="room" id="room">
-        <div class="r-head"><button id="rBack" type="button">← 홈</button><span id="rName"></span><button id="replay" class="replay" hidden>↻ 처음부터</button></div>
+        <div class="r-head"><button id="rBack" type="button">← 나가기</button><span id="rName"></span><button id="replay" class="replay" hidden>↻ 처음부터</button></div>
         <div class="pin" id="pin" hidden>📍 공지 · 챌린지실 앞에서 블랙산타의 인형을 찾아라</div>
         <div class="r-msgs" id="rMsgs"></div>
         <form class="r-input" id="rForm"><input id="rInput" placeholder="메시지 입력" autocomplete="off"><button>전송</button></form>
@@ -451,7 +451,7 @@ function renderRoom() {
   $("rMsgs").scrollTop = $("rMsgs").scrollHeight;
 }
 function openRoom(i) { current = i; chats[i].unread = 0; saveStoryState(); renderRoom(); renderList(); $("room").classList.add("open"); }
-$("rBack").onclick = () => { location.href = "index.html"; };
+$("rBack").onclick = () => { $("room").classList.remove("open"); renderList(); };
 $("rForm").onsubmit = e => {
   e.preventDefault();
   const v = $("rInput").value.trim(); if (!v) return;
