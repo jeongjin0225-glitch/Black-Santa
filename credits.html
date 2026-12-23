@@ -6,13 +6,17 @@
   <meta name="theme-color" content="#101311">
   <title>BLACK SANTA · Credits</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;800&family=Nosifer&display=swap" rel="stylesheet">
   <style>
     .credits-screen{min-height:0;flex:1;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 78%,rgba(104,8,19,.0%),transparent 38%),linear-gradient(180deg,rgba(0,0,0,.0%),rgba(25, 65, 65,0%)),url('assets/home-wallpaper.png') center 55%/cover no-repeat}
-    .credits-screen::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 24%,rgba(0,0,0,.72) 100%),repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);opacity:.75;animation:film-dim 5.5s ease-in-out infinite alternate}
-    .credits-roll{position:relative;z-index:1;padding:40px 20px;animation:roll 38s linear infinite}
-    .credits-roll h1{font-size:34px;letter-spacing:4px;color:#d3c5b1;text-shadow:0 0 12px rgba(132,14,28,.45),0 2px 22px #000;animation:title-flicker 7s infinite}
-    .credits-roll h2{margin-top:70px;font-size:19px;color:#ad7773;text-shadow:0 0 12px rgba(110,8,22,.3)}
-    .credits-roll p{margin:14px 0;color:#ddd8d0;line-height:1.9;text-shadow:0 2px 8px #000;letter-spacing:.2px}
+    .credits-screen::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,rgba(0,0,0,.78) 100%),repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);opacity:.78;animation:film-dim 5.5s ease-in-out infinite alternate}
+    .credits-screen::after{content:'';position:absolute;z-index:1;pointer-events:none;top:0;left:0;right:0;height:clamp(100px,24vh,170px);background:url('assets/blood-drips.svg') top center/100% 100% no-repeat;opacity:.88;filter:drop-shadow(0 5px 8px rgba(60,0,8,.8))}
+    .credits-roll{position:relative;z-index:2;padding:70px 20px 40px;animation:roll 38s linear infinite}
+    .credits-roll h1{font-family:'Nosifer','Black Han Sans',serif;font-size:29px;letter-spacing:2px;color:#d3c5b1;text-shadow:0 0 12px rgba(132,14,28,.6),0 2px 22px #000;animation:title-flicker 7s infinite}
+    .credits-roll h2{margin-top:70px;font-family:'Black Han Sans',sans-serif;font-size:19px;color:#ad7773;text-shadow:0 0 12px rgba(110,8,22,.45)}
+    .credits-roll p{margin:14px 0;font-family:'Gothic A1','Noto Sans KR',sans-serif;font-weight:600;color:#ddd8d0;line-height:1.9;text-shadow:0 2px 8px #000;letter-spacing:.2px}
     .credits-end{margin-top:90px;color:#a77b77!important;font-size:12px}
     @keyframes roll{from{transform:translateY(60vh)}to{transform:translateY(-115%)}}
     @keyframes film-dim{from{opacity:.55}to{opacity:.9}}
