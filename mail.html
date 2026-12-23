@@ -409,7 +409,7 @@ function deliverPendingInstagramQrHint() {
     localStorage.removeItem("blackSantaInstagramQrHintPending");
     return;
   }
-  chats[BLACK_SANTA].msgs.push({ who: "you", text: "다음 인형의 위치 힌트: \n 0010 0010 \n 0010 0011 \n 0010 0100 \n 해독한 숫자를 나한테 보내" });
+  chats[BLACK_SANTA].msgs.push({ who: "you", text: "다음 인형의 위치 힌트: \n 0010 0010 \n 0010 0011 \n 0010 0100 \n 데이터 무제한 인스타를 보고 \n 해독한 숫자를 나한테 보내" });
   chats[BLACK_SANTA].time = fmtTime(new Date());
   chats[BLACK_SANTA].unread++;
   localStorage.setItem("blackSantaInstagramQrHintDelivered", "yes");
