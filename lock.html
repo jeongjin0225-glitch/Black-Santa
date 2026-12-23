@@ -17,11 +17,11 @@
     .lock-time { margin:8px 0 34px; font-size:64px; line-height:1; font-weight:300; letter-spacing:-3px; }
     .lock-intro { width:100%; min-height:155px; padding:18px 15px; border:1px solid #ffffff20; border-radius:20px; background:#10161375; backdrop-filter:blur(9px); }
     .lock-intro p { margin:0; min-height:110px; }
-    .swipe-prompt { margin-top:auto; color:#f0dfbd; font-size:12px; letter-spacing:.4px; animation:breathe 1.7s ease-in-out infinite; }
-    .swipe-arrow { display:block; margin-bottom:7px; font-size:22px; }
+    .swipe-prompt { margin-top:auto; padding:12px 18px 10px; border:1px solid rgba(238,216,174,.72); border-radius:16px; background:rgba(5,7,7,.88); box-shadow:0 0 22px rgba(0,0,0,.72),0 0 14px rgba(150,24,34,.24); color:#fff4dc; font-size:14px; font-weight:800; letter-spacing:.35px; line-height:1.35; text-shadow:0 2px 5px #000; }
+    .swipe-arrow { display:block; margin-bottom:5px; color:#fff; font-size:28px; line-height:1; text-shadow:0 0 12px rgba(255,232,184,.8),0 2px 5px #000; animation:arrow-bob 1s ease-in-out infinite; }
     .lock-home-bar { position:absolute; z-index:3; bottom:9px; left:50%; width:104px; height:4px; border-radius:9px; transform:translateX(-50%); background:#f2eee7; }
     .lock-phone.unlocking { animation:slide-away .45s ease-in forwards; }
-    @keyframes breathe { 50% { opacity:.55; transform:translateY(-4px); } }
+    @keyframes arrow-bob { 50% { transform:translateY(-5px); } }
     @keyframes slide-away { to { transform:translateY(-100%); opacity:.5; } }
     @media(min-width:600px){.lock-phone{height:min(714px,94vh);border:7px solid #282521;border-radius:36px}}
   </style>
@@ -39,5 +39,6 @@
     <div class="lock-home-bar" aria-hidden="true"></div>
   </main>
   <script src="lock.js?v=unlock-alert-2"></script>
+  <script src="bgm.js" defer></script>
 </body>
 </html>
