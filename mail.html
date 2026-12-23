@@ -362,7 +362,8 @@ function deliver(m, quiet) {
 function step() {
   if (si >= story.length) return;
   const m = story[si];
-  const delay = m.notice ? 1200 : m.img ? 1600 : Math.min(2600, 700 + m.text?.length * 35 || 1100);
+  // 카카오톡에 들어오면 첫 친구 메시지는 바로 도착하고, 이후 대화는 순서대로 이어진다.
+  const delay = si === 0 ? 0 : m.notice ? 1200 : m.img ? 1600 : Math.min(2600, 700 + m.text?.length * 35 || 1100);
   typingWho = m.who || null; if (inGroup()) renderRoom();
   storyT = setTimeout(() => {
     typingWho = null; deliver(m); si++; saveStoryState();
@@ -391,7 +392,7 @@ function start() {
   chats[BLACK_SANTA].msgs = savedSantaMsgs;
   renderList();
   saveStoryState();
-  if (si < story.length) storyT = setTimeout(step, 2500);
+  if (si < story.length) step();
 }
 function replay() {
   clearTimeout(storyT); clearTimeout(notiTimer);
