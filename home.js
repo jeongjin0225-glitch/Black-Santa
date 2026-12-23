@@ -23,14 +23,12 @@ homeAlert?.addEventListener('click',event=>{
   if(event.target.closest('.home-alert-close')){event.stopPropagation();dismissHomeAlert();return}
   dismissHomeAlert();location.href='mail.html';
 });
-// 잠금화면에서 스와이프해 들어온 경우, 홈 화면 표시 후 2.5초 뒤 알립니다.
+// 잠금화면에서 스와이프해 홈에 도착하면 친구 단톡 알림을 바로 표시합니다.
 if(sessionStorage.getItem('blackSantaJustUnlocked')==='yes'){
   sessionStorage.removeItem('blackSantaJustUnlocked');
   const friendMessage={who:'나연',text:'얘들아, 블랙산타 얘기 들었어? 오늘 학교에서 이상한 걸 봤어.'};
-  setTimeout(()=>{
-    localStorage.setItem('blackSantaHomeNotification',JSON.stringify({title:'카카오톡 · 친구들 단톡방',message:`${friendMessage.who}: ${friendMessage.text}`,time:Date.now(),dismissed:false}));
-    renderHomeAlert();
-  },2500);
+  localStorage.setItem('blackSantaHomeNotification',JSON.stringify({title:'카카오톡 · 친구들 단톡방',message:`${friendMessage.who}: ${friendMessage.text}`,time:Date.now(),dismissed:false}));
+  renderHomeAlert();
 }
 addEventListener('storage',event=>{if(event.key==='blackSantaHomeNotification')renderHomeAlert()});
 
