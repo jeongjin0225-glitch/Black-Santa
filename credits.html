@@ -7,13 +7,16 @@
   <title>BLACK SANTA · Credits</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .credits-screen{min-height:0;flex:1;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;background:linear-gradient(180deg,rgba(5,7,7,.48),rgba(5,7,7,.68)),url('assets/home-wallpaper.png') center 55%/cover no-repeat}
-    .credits-roll{padding:40px 20px;animation:roll 38s linear infinite}
-    .credits-roll h1{font-size:36px;letter-spacing:5px;color:#caa96d}
-    .credits-roll h2{margin-top:70px;font-size:19px;color:#d9b880}
-    .credits-roll p{margin:14px 0;color:#eee9e1;line-height:1.8}
-    .credits-end{margin-top:90px;color:#bcbab3!important;font-size:12px}
+    .credits-screen{min-height:0;flex:1;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 78%,rgba(104,8,19,.25),transparent 38%),linear-gradient(180deg,rgba(0,0,0,.76),rgba(2,4,4,.84)),url('assets/home-wallpaper.png') center 55%/cover no-repeat}
+    .credits-screen::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 24%,rgba(0,0,0,.72) 100%),repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);opacity:.75;animation:film-dim 5.5s ease-in-out infinite alternate}
+    .credits-roll{position:relative;z-index:1;padding:40px 20px;animation:roll 38s linear infinite}
+    .credits-roll h1{font-size:34px;letter-spacing:4px;color:#d3c5b1;text-shadow:0 0 12px rgba(132,14,28,.45),0 2px 22px #000;animation:title-flicker 7s infinite}
+    .credits-roll h2{margin-top:70px;font-size:19px;color:#ad7773;text-shadow:0 0 12px rgba(110,8,22,.3)}
+    .credits-roll p{margin:14px 0;color:#ddd8d0;line-height:1.9;text-shadow:0 2px 8px #000;letter-spacing:.2px}
+    .credits-end{margin-top:90px;color:#a77b77!important;font-size:12px}
     @keyframes roll{from{transform:translateY(60vh)}to{transform:translateY(-115%)}}
+    @keyframes film-dim{from{opacity:.55}to{opacity:.9}}
+    @keyframes title-flicker{0%,18%,20%,53%,55%,100%{opacity:1}19%,54%{opacity:.55}52%{opacity:.82}}
     .credits-home{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2}
     .credits-locked{display:none}
     .final-success{flex:1;min-height:0;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(5,7,7,.48),rgba(5,7,7,.68)),url('assets/home-wallpaper.png') center 55%/cover no-repeat}
@@ -40,7 +43,7 @@
       <div class="success-bar"><i></i></div>
       <p class="success-message">블랙 산타를 잡았습니다.<br>잠시 후 크레딧이 시작됩니다.</p>
     </section>
-    <section id="credits-content" class="credits-screen" style="background:linear-gradient(180deg,rgba(5,7,7,.48),rgba(5,7,7,.68)),url('assets/home-wallpaper.png') center 55%/cover no-repeat" hidden>
+    <section id="credits-content" class="credits-screen" hidden>
       <div class="credits-roll">
         <h1>마지막 메시지 — BLACK SANTA</h1>
         <p>결국 저를 찾아내셨군요. 정말 대단하십니다.</p>
